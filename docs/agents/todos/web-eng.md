@@ -6,7 +6,7 @@
 
 ## Skills
 
-- `skill.client.react` — unverified (registry)
+- `skill.client.react` — ✅ verified (registry; pin ≥19.3.1)
 
 ## P0 tasks
 
@@ -20,4 +20,4 @@ search_web, run_code, git_ops.
 
 ## Next unblock
 
-T-skill-001 and the P1 web-client milestone (identity wallet first).
+Skill verified. Web client lands in P1 (identity wallet first).

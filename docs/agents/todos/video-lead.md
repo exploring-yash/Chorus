@@ -7,14 +7,14 @@
 
 ## Skills
 
-- `skill.ffmpeg.transcode` — unverified (registry)
-- `skill.codec.svt-av1` — unverified (registry)
+- `skill.ffmpeg.transcode` — ✅ verified (registry; LGPL build path, separate-process rule)
+- `skill.codec.svt-av1` — ✅ verified (registry; BSD-3-Clause-Clear + AOM patent grant)
 
 ## P0 tasks
 
 | Task | Status | Notes |
 | --- | --- | --- |
-| T-video-001 — transcode cost model (lazy vs eager, AV1 hardware, CDN/P2P split) | backlog | blocked on T-skill-001 |
+| T-video-001 — transcode cost model (lazy vs eager, AV1 hardware, CDN/P2P split) | ready | unblocked by sweep 2026-10-16 |
 
 ## Tools
 
@@ -22,5 +22,4 @@ search_web, cost_estimate, cite_source, notify_channel, git_ops.
 
 ## Next unblock
 
-T-skill-001 completes → cost-per-video-minute model, reviewed by SREEng +
-DataEng.
+Skills verified. Cost-per-video-minute model, reviewed by SREEng + DataEng.

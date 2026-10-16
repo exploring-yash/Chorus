@@ -6,8 +6,8 @@
 
 ## Skills
 
-- `skill.crdt.yjs` — unverified (registry)
-- `skill.client.react` — unverified (registry)
+- `skill.crdt.yjs` — ✅ verified (registry; MIT)
+- `skill.client.react` — ✅ verified (registry; pin ≥19.3.1; no RSC without SecEng review)
 
 ## P0 tasks
 
@@ -21,4 +21,5 @@ search_web, run_code, git_ops.
 
 ## Next unblock
 
-T-skill-001 (React/Yjs verdicts) and T-client-001 wallet UX spec.
+Skills verified. Clients land in P1, starting with the identity wallet
+(T-client-001 spec first).

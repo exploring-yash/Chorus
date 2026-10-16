@@ -6,7 +6,7 @@
 
 ## Skills
 
-- `skill.obs.opentelemetry` — unverified (registry)
+- `skill.obs.opentelemetry` — ✅ verified (registry; pin JS SDK ≥2.8.0, current collector)
 
 ## P0 tasks
 
@@ -20,5 +20,5 @@ deploy, slo_check, search_web, cost_estimate, git_ops.
 
 ## Next unblock
 
-T-skill-001 (OpenTelemetry verdict) and P1; meanwhile co-reviews
-T-video-001's cost model.
+Skill verified. First deploy environment lands with the P1 identity service;
+meanwhile co-reviews T-video-001's cost model.

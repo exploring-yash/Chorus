@@ -6,7 +6,7 @@
 
 ## Skills
 
-- `skill.delivery.webtorrent` — unverified (registry)
+- `skill.delivery.webtorrent` — ✅ verified (registry; pin ≥3.0.x, Node ≥22)
 
 ## P0 tasks
 
@@ -20,4 +20,4 @@ swarm_simulate, search_web, run_code, git_ops.
 
 ## Next unblock
 
-T-skill-001 (WebTorrent verdict) and T-video-001 CDN/P2P split.
+Skill verified. P2P assist in P1 after T-video-001's CDN/P2P split decision.

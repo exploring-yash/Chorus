@@ -13,7 +13,7 @@ None — the Librarian vets skills, it does not consume them. Uses
 
 | Task | Status | Notes |
 | --- | --- | --- |
-| T-skill-001 — vet all 20 registry entries | in_progress | 4 research subagents running; merge + citation check pending |
+| T-skill-001 — vet all 20 registry entries | done | Sweep 2026-10-16: 17 verified, 3 reference-only, 0 rejected, 0 unverified |
 
 ## Tools
 
@@ -25,5 +25,6 @@ Weekly skill refresh; pushes updates to all agents.
 
 ## Next unblock
 
-Subagent reports land → corroborate citations → flip entries to
-`verified`/`rejected` → present registry to USER for sign-off (kickoff Q2).
+USER signs off the vetted registry (kickoff Q2) → agents may build on
+verified skills. Weekly re-vet of pin versions (React 19.3.x, @noble/ed25519
+3.2.x, FFmpeg point releases) thereafter.

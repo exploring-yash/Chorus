@@ -6,7 +6,7 @@
 
 ## Skills
 
-- `skill.did.plc` — unverified (registry)
+- `skill.did.plc` — ✅ verified (registry; MIT OR Apache-2.0; consume from repo, not stale npm)
 
 ## P0 tasks
 

@@ -6,15 +6,15 @@
 
 ## Skills
 
-- `skill.activitypub.spec` — unverified (registry)
-- `skill.atproto` — unverified (registry)
-- `skill.reference.peertube` — unverified (registry)
+- `skill.activitypub.spec` — ✅ verified (registry; W3C-20150513; implementation-level SSRF/signature risks noted)
+- `skill.atproto` — ✅ verified (registry; MIT OR Apache-2.0)
+- `skill.reference.peertube` — ⚠️ reference-only (registry; AGPL-3.0, interop-by-observation)
 
 ## P0 tasks
 
 | Task | Status | Notes |
 | --- | --- | --- |
-| T-fed-001 — resolve federation open questions (firehose framing, relay economics, sync interest) | backlog | blocked on T-skill-001 |
+| T-fed-001 — resolve federation open questions (firehose framing, relay economics, sync interest) | ready | unblocked by sweep 2026-10-16 |
 
 ## Tools
 
@@ -22,5 +22,5 @@ search_web, fetch_url, cost_estimate, cite_source, notify_channel, git_ops.
 
 ## Next unblock
 
-T-skill-001 completes → each federation open question gets an ADR or a
-tracked decision in `docs/spec/services/federation.md`.
+Skills verified. Each federation open question gets an ADR or a tracked
+decision in `docs/spec/services/federation.md`.

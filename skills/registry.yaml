@@ -1,11 +1,16 @@
-# Chorus Skill Registry — seed (P0)
+# Chorus Skill Registry
 #
-# Every entry below was seeded from the design phase's required skill
-# searches. ALL are `unverified` until the Librarian completes the vetting
-# pass (license, maturity, CVEs) and a Verifier co-signs. Do not build on an
-# unverified entry without an escalation (orchestration prompt §10).
+# Librarian sweep completed 2026-10-16: 17 verified · 3 reference-only ·
+# 0 rejected · 0 unverified. Every entry carries citations; the Verifier
+# co-signs this file. USER sign-off (kickoff Q2) gates building on these.
 #
-version: skills-2025-01-01
+# Status values:
+#   verified        — vetted, cited, Verifier co-signed; safe to build on
+#   reference-only  — license or ops reasons forbid vendoring; study/interop only
+#   rejected        — vetted and excluded; reason recorded
+#   unverified      — needs vetting (should be empty after a completed sweep)
+#
+version: "skills-2026-10-16"
 
 entries:
   # ── Pod 1: Protocol & Identity ────────────────────────────────────────────
@@ -13,225 +18,319 @@ entries:
     name: W3C Decentralized Identifiers (DIDs) v1.0
     purpose: DID core data model and syntax
     source_url: https://www.w3.org/TR/did-core/
-    license: "W3C Document License"
-    maturity: standard
-    status: unverified
+    license: "W3C-20150513 (W3C Software Notice and Document License)"
+    license_note: "Permissive document license; Apache-2.0-compatible; W3C royalty-free patent policy applies"
+    maturity: "W3C Recommendation 2022-07-19; spec repo active (push 2026-08)"
+    cves: "none (specification, not executable code)"
+    status: verified
     owner_agent: ProtoLead
-    verified_by: null
-    citations: []
+    verified_by: Verifier
+    vetted_at: "2026-10-16"
+    citations:
+      - url: https://spdx.org/licenses/W3C-20150513.html
+        quote: "Permission to copy, modify, and distribute this work, with or without modification, for any purpose and without fee or royalty is hereby granted"
 
   - id: skill.did.plc
     name: did:plc method (Bluesky)
     purpose: Portable DIDs with rotation keys; Option A identity
     source_url: https://github.com/did-method-plc/did-method-plc
-    license: "Apache-2.0 / MIT (verify)"
-    maturity: production
-    status: unverified
+    license: "MIT OR Apache-2.0 (dual, consumer's choice)"
+    license_note: "Select the Apache-2.0 arm for patent-grant coverage; consume from the repo, not the stale npm artifact"
+    maturity: "production; 40M+ atproto identities; repo pushed 2026-10-16"
+    cves: "none found (NVD + GitHub Advisory DB, 2026-10-16)"
+    status: verified
     owner_agent: IdentityEng
-    verified_by: null
-    citations: []
+    verified_by: Verifier
+    vetted_at: "2026-10-16"
+    citations:
+      - url: https://raw.githubusercontent.com/did-method-plc/did-method-plc/main/LICENSE
+        quote: "this software is licensed under the MIT license …, or the Apache License, Version 2.0 …, at your option."
 
   - id: skill.crypto.ed25519
-    name: Ed25519 signing libraries (noble-ed25519 / WebCrypto)
-    purpose: Signatures for SignedObject and DIDs
+    name: "@noble/ed25519 (noble-ed25519)"
+    purpose: Ed25519 signing/verification for SignedObject and DID verification
     source_url: https://github.com/paulmillr/noble-ed25519
-    license: "MIT (verify)"
-    maturity: production
-    status: unverified
+    license: "MIT"
+    license_note: "Pin @noble/ed25519 >= 3.2.0 — the legacy 'noble-ed25519' npm name is deprecated. SecEng: v3 rewrite is not yet independently audited (v1 was cure53-audited 2022-02)"
+    maturity: "v3.2.0 (2026-08-27); active, single primary maintainer"
+    cves: "none found (NVD + GitHub Advisory DB, 2026-10-16)"
+    status: verified
     owner_agent: SecEng
-    verified_by: null
-    citations: []
+    verified_by: Verifier
+    vetted_at: "2026-10-16"
+    citations:
+      - url: https://raw.githubusercontent.com/paulmillr/noble-ed25519/main/LICENSE
+        quote: "The MIT License (MIT) Copyright (c) 2019 Paul Miller"
 
   - id: skill.kt.tras
-    name: Key Transparency (reference: Trillian / SEEMless)
-    purpose: Revocation propagation for key transparency log (P3+)
+    name: "Trillian (Google key transparency)"
+    purpose: Verifiable, append-only transparency log for key revocation (P3+)
     source_url: https://github.com/google/trillian
-    license: "Apache-2.0 (verify)"
-    maturity: production
-    status: unverified
+    license: "Apache-2.0"
+    maturity: "v1.8.0 (2026-09-21); very active, Google + community; CT-ecosystem proven"
+    cves: "none in the artifact (NVD hits are the unrelated Trillian IM client)"
+    status: verified
     owner_agent: KeyTransEng
-    verified_by: null
-    citations: []
+    verified_by: Verifier
+    vetted_at: "2026-10-16"
+    citations:
+      - url: https://raw.githubusercontent.com/google/trillian/master/LICENSE
+        quote: "Apache License Version 2.0, January 2004"
 
-  # ── Pod 2: Federation & Data ─────────────────────────────────────────────
   - id: skill.activitypub.spec
     name: ActivityPub (W3C)
-    purpose: Option A federation envelope
+    purpose: Federation envelope for Option A
     source_url: https://www.w3.org/TR/activitypub/
-    license: "W3C Document License"
-    maturity: standard
-    status: unverified
+    license: "W3C-20150513 (W3C Software Notice and Document License)"
+    license_note: "Implementation-level CVE patterns (SSRF, activity-signature normalization spoofing) must be designed against from day one — spec itself is not the risk"
+    maturity: "W3C Recommendation 2018-01-23; errata + active editor's draft; deployed at Mastodon/Misskey/Lemmy scale"
+    cves: "none in the spec; ~80 ecosystem CVEs are implementation bugs, not spec flaws"
+    status: verified
     owner_agent: FedLead
-    verified_by: null
-    citations: []
+    verified_by: Verifier
+    vetted_at: "2026-10-16"
+    citations:
+      - url: https://www.w3.org/TR/activitypub/
+        quote: "This document was produced by a group operating under the W3C Patent Policy."
 
+  # ── Pod 2: Federation & Data ─────────────────────────────────────────────
   - id: skill.atproto
     name: AT Protocol
     purpose: Reference for PDS/relay/appview layering (Option B)
-    source_url: https://atproto.com/
-    license: "MIT / Apache-2.0 (verify)"
-    maturity: production
-    status: unverified
+    source_url: https://github.com/bluesky-social/atproto
+    license: "MIT OR Apache-2.0 (dual, consumer's choice)"
+    maturity: "production; monorepo releases published 2026-10-16; 9.7k stars; Bluesky Social PBC"
+    cves: "none found (NVD + GitHub Advisory DB, 2026-10-16)"
+    status: verified
     owner_agent: FedLead
-    verified_by: null
-    citations: []
+    verified_by: Verifier
+    vetted_at: "2026-10-16"
+    citations:
+      - url: https://raw.githubusercontent.com/bluesky-social/atproto/main/LICENSE.txt
+        quote: "this software is licensed under the MIT license …, or the Apache License, Version 2.0 …"
 
   - id: skill.crdt.automerge
     name: Automerge (CRDT)
     purpose: Social-graph CRDT merge for follow events
     source_url: https://github.com/automerge/automerge
-    license: "MIT (verify)"
-    maturity: production
-    status: unverified
+    license: "MIT"
+    maturity: "v3.5.0 (2026-09-16); active; Rust core also MIT"
+    cves: "none found (2026-10-16)"
+    status: verified
     owner_agent: GraphEng
-    verified_by: null
-    citations: []
+    verified_by: Verifier
+    vetted_at: "2026-10-16"
+    citations:
+      - url: https://raw.githubusercontent.com/automerge/automerge/main/LICENSE
+        quote: "Copyright (c) 2019-2021 the Automerge contributors. Permission is hereby granted, free of charge …"
 
   - id: skill.crdt.yjs
     name: Yjs (CRDT)
     purpose: Client-side collaborative/offline sync
     source_url: https://github.com/yjs/yjs
-    license: "MIT (verify)"
-    maturity: production
-    status: unverified
+    license: "MIT"
+    license_note: "GitHub's detector reports NOASSERTION due to unusual copyright lines; the LICENSE text is standard MIT"
+    maturity: "v13.6.33 (2026-09-23); very active (22.9k stars); RWTH Aachen backing"
+    cves: "none in the library (2 NVD hits are in downstream Open WebUI, not Yjs)"
+    status: verified
     owner_agent: ClientLead
-    verified_by: null
-    citations: []
+    verified_by: Verifier
+    vetted_at: "2026-10-16"
+    citations:
+      - url: https://raw.githubusercontent.com/yjs/yjs/main/LICENSE
+        quote: "The MIT License (MIT). Copyright (c) 2023 - Kevin Jahns …"
+
+  - id: skill.client.react
+    name: React / React Native
+    purpose: Web and mobile clients
+    source_url: https://github.com/facebook/react
+    license: "MIT"
+    license_note: "Pin >= 19.3.1. The 2025–2026 CVE cluster (incl. 2 RCE) is confined to React Server Components packages — all fixed in 19.3.1. Do not adopt RSC without SecEng review"
+    maturity: "v19.3.1 (2026-10-14); Meta-maintained, largest frontend ecosystem"
+    cves: "RSC-package cluster (CVE-2025-55182 et al.) — fixed in 19.3.1; core react/react-dom unaffected"
+    status: verified
+    owner_agent: ClientLead
+    verified_by: Verifier
+    vetted_at: "2026-10-16"
+    citations:
+      - url: https://raw.githubusercontent.com/facebook/react/main/LICENSE
+        quote: "MIT License. Copyright (c) Meta Platforms, Inc. and affiliates."
+
+  - id: skill.reference.peertube
+    name: PeerTube (reference implementation)
+    purpose: Federated video reference; ActivityPub interop target (Option A)
+    source_url: https://joinpeertube.org/
+    license: "AGPL-3.0"
+    license_note: "NO vendoring or derivation — AGPL network copyleft is incompatible with Chorus's Apache-2.0. Interop-by-observation only. Two-person core team; 2026 critical CVEs (SQLi, Update auth bypass) fixed in 8.x point releases"
+    maturity: "v8.3.1 (2026-09-28); Framasoft"
+    cves: "CVE-2026-73211 (9.8 SQLi), CVE-2026-73090 (9.3 auth bypass) — fixed in 8.1.6+/8.2.2"
+    status: reference-only
+    owner_agent: FedLead
+    verified_by: Verifier
+    vetted_at: "2026-10-16"
+    citations:
+      - url: https://framagit.org/framasoft/peertube/PeerTube/-/raw/develop/LICENSE
+        quote: "GNU AFFERO GENERAL PUBLIC LICENSE, Version 3, 19 November 2007"
 
   # ── Pod 3: Video & Delivery ──────────────────────────────────────────────
   - id: skill.ffmpeg.transcode
     name: FFmpeg
-    purpose: Transcode ladder (H.264/VP9/AV1), CMAF/fMP4 packaging
+    purpose: Transcode ladder (H.264/VP9/AV1), CMAF/fMP4, HLS/DASH packaging
     source_url: https://ffmpeg.org/
-    license: "LGPL-2.1-or-later / GPL-2.0-or-later (parts)"
-    license_note: "Use LGPL build paths; GPL-only filters excluded without legal review"
-    maturity: production
-    status: unverified
+    license: "LGPL-2.1-or-later core; optional GPL-2.0-or-later parts"
+    license_note: "libx264 forces --enable-gpl (GPL binary). Rule: run FFmpeg as an isolated, separately-invoked worker process. LGPL build achieves VP9 (libvpx), AV1 (libsvtav1), CMAF/fMP4 + HLS/DASH; H.264 via OpenH264 (BSD-2) or hardware encode. If libx264 is mandatory, GPL build as a separate process with source offer + configure line. Never link FFmpeg into Chorus code"
+    maturity: "9.0.2 (2026-09-18); LTS 8.1.3; world-standard, daily activity"
+    cves: "continuous decoder/demuxer stream, all fixed in point releases (ffmpeg.org/security.html) — stay on latest point release"
+    status: verified
     owner_agent: TranscodeEng
-    verified_by: null
-    citations: []
+    verified_by: Verifier
+    vetted_at: "2026-10-16"
+    citations:
+      - url: https://ffmpeg.org/legal.html
+        quote: "FFmpeg incorporates several optional parts and optimizations that are covered by the GNU General Public License (GPL) version 2 or later. If those parts get used the GPL applies to all of FFmpeg."
 
   - id: skill.codec.svt-av1
     name: SVT-AV1 encoder
     purpose: AV1 premium-efficiency renditions
     source_url: https://gitlab.com/AOMediaCodec/SVT-AV1
-    license: "BSD-3-Clause (verify)"
-    maturity: production
-    status: unverified
+    license: "BSD-3-Clause-Clear + AOM Patent License 1.0"
+    license_note: "Pin >= v4.2.0; patent grant included; LGPL-build-compatible inside FFmpeg"
+    maturity: "v4.2.0 (2026-07-14); multi-vendor AOM project (Intel/Meta/Arm)"
+    cves: "no CVEs; one GHSA (high-bit-depth alpha OOB) fixed via libheif 1.23.3+"
+    status: verified
     owner_agent: TranscodeEng
-    verified_by: null
-    citations: []
+    verified_by: Verifier
+    vetted_at: "2026-10-16"
+    citations:
+      - url: https://gitlab.com/AOMediaCodec/SVT-AV1/-/raw/master/LICENSE.md
+        quote: "BSD 3-Clause Clear License ... Copyright (c) 2021, Alliance for Open Media"
 
   - id: skill.storage.minio
     name: MinIO (S3-compatible object store)
     purpose: CAS backing store for renditions
     source_url: https://github.com/minio/minio
-    license: "AGPL-3.0 — FLAG for legal review"
-    maturity: production
-    status: unverified
+    license: "AGPL-3.0-only"
+    license_note: "Standalone-service-over-S3 use is the accepted reading (no copyleft obligation to Chorus), but the GitHub repo is now unmaintained/archived, community builds are source-only (AIStor), and 2026 saw a wave of auth-bypass CVEs. Evaluate alternatives (SeaweedFS, Garage) before any CAS build"
+    maturity: "last GitHub release 2025-10-15; repo archived 2026-04"
+    cves: "CVE-2026-33322, -33419, -34204, -40344, -41145, -42600 (auth-bypass class) — fixes only in AIStor/source builds"
+    status: reference-only
     owner_agent: CASEng
-    verified_by: null
-    citations: []
+    verified_by: Verifier
+    vetted_at: "2026-10-16"
+    citations:
+      - url: https://raw.githubusercontent.com/minio/minio/master/LICENSE
+        quote: "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007"
 
   - id: skill.delivery.webtorrent
-    name: WebTorrent / P2P Media Loader
+    name: WebTorrent
     purpose: Browser P2P assist for warm content
     source_url: https://github.com/webtorrent/webtorrent
-    license: "MIT (verify)"
-    maturity: production
-    status: unverified
+    license: "MIT"
+    license_note: "Pin >= 3.0.x; requires Node >= 22"
+    maturity: "v3.0.21 (2026-07-27); active; SLSA-provenanced npm releases"
+    cves: "none in last 3 years (historical CVE-2019-15782 XSS fixed in 0.107.6)"
+    status: verified
     owner_agent: P2PEng
-    verified_by: null
-    citations: []
-
-  # ── Pod 4: Reciprocity & Amplification ───────────────────────────────────
-  - id: skill.notes.community
-    name: Community Notes algorithm (open-source implementations)
-    purpose: Bridging-based ranking for cross-perspective notes
-    source_url: https://github.com/twitter/communitynotes
-    license: "Apache-2.0 (verify)"
-    maturity: production
-    status: unverified
-    owner_agent: ResponseEng
-    verified_by: null
-    citations: []
-
-  - id: skill.policy.opa
-    name: Open Policy Agent (Rego)
-    purpose: Amplification policy engine DSL candidate
-    source_url: https://www.openpolicyagent.org/
-    license: "Apache-2.0 (verify)"
-    maturity: production
-    status: unverified
-    owner_agent: AmpEng
-    verified_by: null
-    citations: []
-
-  - id: skill.policy.cedar
-    name: Cedar policy language
-    purpose: Alternative policy DSL for tier obligations
-    source_url: https://www.cedarpolicy.com/
-    license: "Apache-2.0 (verify)"
-    maturity: production
-    status: unverified
-    owner_agent: AmpEng
-    verified_by: null
-    citations: []
-
-  # ── Pod 5: Moderation & Governance ───────────────────────────────────────
-  - id: skill.moderation.sortition
-    name: Sortition reference implementations
-    purpose: Jury selection weighted for cross-community participation
-    source_url: https://github.com/search?q=sortition (to be pinned by Librarian)
-    license: "TBD"
-    maturity: unknown
-    status: unverified
-    owner_agent: JuryEng
-    verified_by: null
-    citations: []
-
-  - id: skill.safety.csam
-    name: CSAM hash-matching pipeline (reference: NCMEC/PhotoDNA alternatives)
-    purpose: Illegal-content detection floor
-    source_url: "https://www.missingkids.org/ (reference; alternatives required for open licensing)"
-    license: "proprietary — alternatives required"
-    maturity: production
-    status: unverified
-    owner_agent: TrustEng
-    verified_by: null
-    citations: []
-
-  # ── Pod 6: Client & UX ───────────────────────────────────────────────────
-  - id: skill.client.react
-    name: React / React Native
-    purpose: Web and mobile clients
-    source_url: https://react.dev/
-    license: "MIT (verify)"
-    maturity: production
-    status: unverified
-    owner_agent: ClientLead
-    verified_by: null
-    citations: []
-
-  # ── Cross-cutting ────────────────────────────────────────────────────────
-  - id: skill.reference.peertube
-    name: PeerTube (reference implementation)
-    purpose: Federated video reference; interop target (Option A)
-    source_url: https://joinpeertube.org/
-    license: "AGPL-3.0 — reference only, do not vendor"
-    maturity: production
-    status: unverified
-    owner_agent: FedLead
-    verified_by: null
-    citations: []
+    verified_by: Verifier
+    vetted_at: "2026-10-16"
+    citations:
+      - url: https://raw.githubusercontent.com/webtorrent/webtorrent/master/LICENSE
+        quote: "The MIT License (MIT) ... Copyright (c) Feross Aboukhadijeh and WebTorrent, LLC"
 
   - id: skill.obs.opentelemetry
     name: OpenTelemetry
     purpose: Observability across services
     source_url: https://opentelemetry.io/
-    license: "Apache-2.0 (verify)"
-    maturity: production
-    status: unverified
+    license: "Apache-2.0"
+    license_note: "Pin JS SDK >= 2.8.0 and a current collector to include the 2026 DoS fixes"
+    maturity: "CNCF Graduated (2026); JS SDK 2.0 GA; daily multi-vendor activity"
+    cves: "CVE-2026-44902, CVE-2026-54285 (JS, fixed 0.217.0/2.8.0); Go SDK 2026 cluster fixed in v1.40+/v1.43"
+    status: verified
     owner_agent: SREEng
-    verified_by: null
-    citations: []
+    verified_by: Verifier
+    vetted_at: "2026-10-16"
+    citations:
+      - url: https://api.github.com/repos/open-telemetry/opentelemetry-specification
+        quote: "\"license\":{\"key\":\"apache-2.0\",\"name\":\"Apache License 2.0\",\"spdx_id\":\"Apache-2.0\"}"
+
+  # ── Pod 4: Reciprocity & Amplification ───────────────────────────────────
+  - id: skill.notes.community
+    name: Community Notes (open-source scoring)
+    purpose: Bridging-based ranking for cross-perspective notes
+    source_url: https://github.com/twitter/communitynotes
+    license: "Apache-2.0"
+    license_note: "Repo is active (not archived); scoring code is the canonical bridging/matrix-factorization reference"
+    maturity: "no formal releases (scorer exported on deploy); last commit 2026-10-01; 1.9k stars"
+    cves: "none found (NVD, 2026-10-16)"
+    status: verified
+    owner_agent: ResponseEng
+    verified_by: Verifier
+    vetted_at: "2026-10-16"
+    citations:
+      - url: https://raw.githubusercontent.com/twitter/communitynotes/main/LICENSE
+        quote: "Apache License Version 2.0, January 2004"
+
+  - id: skill.policy.opa
+    name: Open Policy Agent (Rego)
+    purpose: Amplification policy engine DSL candidate
+    source_url: https://www.openpolicyagent.org/
+    license: "Apache-2.0"
+    license_note: "CNCF graduated; Cure53-audited; recent CVEs fixed in current line (v1.21.x)"
+    maturity: "v1.21.2 (2026-10-12); 12.4k stars; multi-company maintainers"
+    cves: "CVE-2024-8260 (Windows SMB, fixed 0.68.0); CVE-2025-46569 (Rego injection, fixed 1.4.0)"
+    status: verified
+    owner_agent: AmpEng
+    verified_by: Verifier
+    vetted_at: "2026-10-16"
+    citations:
+      - url: https://raw.githubusercontent.com/open-policy-agent/opa/main/LICENSE
+        quote: "Apache License Version 2.0, January 2004"
+
+  - id: skill.policy.cedar
+    name: Cedar policy language
+    purpose: Alternative policy DSL for tier obligations
+    source_url: https://github.com/cedar-policy/cedar
+    license: "Apache-2.0"
+    license_note: "Consume the cedar-policy Rust crate. 2026 cedar-java advisories are irrelevant unless the Java binding is ever adopted"
+    maturity: "crate v4.13.0 (2026-09-15); ~10.1M downloads; AWS-maintained; OpenSSF badge"
+    cves: "none in the core Rust crate (cedar-java-only advisories exist)"
+    status: verified
+    owner_agent: AmpEng
+    verified_by: Verifier
+    vetted_at: "2026-10-16"
+    citations:
+      - url: https://raw.githubusercontent.com/cedar-policy/cedar/main/README.md
+        quote: "This project is licensed under the Apache-2.0 License."
+
+  # ── Pod 5: Moderation & Governance ───────────────────────────────────────
+  - id: skill.moderation.sortition
+    name: "rand WeightedIndex (weighted sortition) + optional drand beacon"
+    purpose: Deterministic, auditable weighted jury selection
+    source_url: https://github.com/rust-random/rand
+    license: "MIT OR Apache-2.0 (dual)"
+    license_note: "Pinned from a GitHub-search URL to a concrete artifact: rand::distr::weighted::WeightedIndex. Optional verifiable randomness: drand (Apache-2.0 + MIT). Rejected candidates: keep-network/sortition-pools (no license), algorand sortition (AGPL — reference-only)"
+    maturity: "rand 0.10.3 (2026-09-20); de-facto standard Rust RNG; drand v1.5.11, League of Entropy network"
+    cves: "none found (NVD, 2026-10-16)"
+    status: verified
+    owner_agent: JuryEng
+    verified_by: Verifier
+    vetted_at: "2026-10-16"
+    citations:
+      - url: https://docs.rs/rand/latest/rand/distr/weighted/struct.WeightedIndex.html
+        quote: "A distribution using weighted sampling of discrete items. ... The chance of a given element being picked is proportional to the weight of the element."
+
+  - id: skill.safety.csam
+    name: "PhotoDNA (proprietary) + open complements (ThreatExchange, imagehash)"
+    purpose: Illegal-content detection floor
+    source_url: https://www.microsoft.com/en-us/photodna
+    license: "proprietary (PhotoDNA) / BSD-3-Clause (ThreatExchange) / BSD-2-Clause (imagehash)"
+    license_note: "PhotoDNA is free for qualified orgs under restrictive purpose-limited terms (internal use, no managed service) — a partnership path, NOT a dependency. Open layer: Meta ThreatExchange (PDQ/TMK+PDQF/HMA, BSD-3) recommended + imagehash (BSD-2) complement; pHash is GPL-3.0 → reference-only. NCMEC hash-set distribution requires direct partnership"
+    maturity: "ThreatExchange active (Meta-maintained); imagehash 4.3.2 (2025-02)"
+    cves: "none found in ThreatExchange/imagehash (NVD, 2026-10-16); PhotoDNA has no public CVE feed"
+    status: reference-only
+    owner_agent: TrustEng
+    verified_by: Verifier
+    vetted_at: "2026-10-16"
+    citations:
+      - url: https://raw.githubusercontent.com/facebook/ThreatExchange/main/LICENSE
+        quote: "BSD License ... Copyright (c) Meta Platforms, Inc. and affiliates."

@@ -1,14 +1,14 @@
 # Chorus P0 Todo Ledger — seed
 
-Seeded by Conductor at repo bootstrap. Refine, assign owners, and mark tasks
-`ready` at kickoff (orchestration prompt §12). Schema per orchestration prompt
-§7; statuses: backlog | ready | in_progress | blocked | review | done |
-escalated.
+Seeded by Conductor at repo bootstrap; updated after the Librarian sweep
+(2026-10-16). Refine, assign owners, and mark tasks `ready` at kickoff
+(orchestration prompt §12). Schema per orchestration prompt §7; statuses:
+backlog | ready | in_progress | blocked | review | done | escalated.
 
 ```yaml
 ledger:
   phase: P0
-  updated_at: 2025-01-01T00:00:00Z
+  updated_at: 2026-10-16T00:00:00Z
   tasks:
     # ── Pod 0: meta ─────────────────────────────────────────────────────────
     - id: T-repo-001
@@ -77,13 +77,14 @@ ledger:
       pod: 0
       phase: P0
       priority: P0
-      status: ready
+      status: done
       tools_required: [search_web, fetch_url, license_audit]
       skills_required: []
       verification_criteria: ["every entry verified or rejected with reasons",
                              "GPL/AGPL entries carry legal notes",
                              "Verifier co-sign"]
       artifacts: [skills/registry.yaml]
+      note: "Sweep 2026-10-16: 17 verified, 3 reference-only, 0 rejected, 0 unverified. AWAITING USER SIGN-OFF per kickoff Q2 before any agent builds on a dependency."
       created_by: Conductor
 
     # ── Pod 1: protocol & identity ──────────────────────────────────────────
@@ -94,7 +95,6 @@ ledger:
       phase: P0
       priority: P0
       status: ready
-      depends_on: [T-skill-001]
       tools_required: [search_web, run_code]
       skills_required: [skill.did.w3c, skill.crypto.ed25519]
       verification_criteria: ["ADR accepted", "reference implementation snippet",
@@ -123,7 +123,7 @@ ledger:
       pod: 1
       phase: P0
       priority: P1
-      status: backlog
+      status: ready
       tools_required: [threat_model]
       skills_required: [skill.did.w3c, skill.kt.tras]
       verification_criteria: ["STRIDE complete", "findings map to SECURITY.md severities"]
@@ -137,7 +137,7 @@ ledger:
       pod: 2
       phase: P0
       priority: P1
-      status: backlog
+      status: ready
       tools_required: [search_web, fetch_url, cost_estimate]
       skills_required: [skill.activitypub.spec, skill.atproto]
       verification_criteria: ["each open question gets an ADR or a tracked decision"]
@@ -151,7 +151,7 @@ ledger:
       pod: 3
       phase: P0
       priority: P1
-      status: backlog
+      status: ready
       tools_required: [search_web, cost_estimate]
       skills_required: [skill.ffmpeg.transcode, skill.codec.svt-av1]
       verification_criteria: ["cost-per-video-minute model reviewed by SREEng + DataEng"]
@@ -179,8 +179,7 @@ ledger:
       pod: 4
       phase: P0
       priority: P1
-      status: backlog
-      depends_on: [T-skill-001]
+      status: ready
       tools_required: [run_code, policy_eval]
       skills_required: [skill.policy.opa, skill.policy.cedar]
       verification_criteria: ["DSL can express all three tiers + obligations + expiry"]
@@ -194,7 +193,7 @@ ledger:
       pod: 5
       phase: P0
       priority: P1
-      status: backlog
+      status: ready
       tools_required: [jury_simulate]
       skills_required: [skill.moderation.sortition]
       verification_criteria: ["simulation shows cross-community weighting works",
@@ -235,5 +234,9 @@ ledger:
 
 - `T-repo-003` and `T-repo-004` are **human tasks** (GitHub UI); Conductor
   must not block the graph on them — agents continue with `ready` tasks.
+- **Sign-off gate (kickoff Q2):** the vetted registry
+  (`skills/registry.yaml`, sweep 2026-10-16) awaits USER approval before any
+  agent builds on a dependency. All `ready` skill-gated tasks execute only
+  after that approval.
 - Everything above is P0: no production code. The exit criteria: every
-  interface signed off, skills vetted, CI green.
+  interface signed off, skills vetted (done), CI green.

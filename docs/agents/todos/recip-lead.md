@@ -6,13 +6,13 @@
 
 ## Skills
 
-- `skill.notes.community` — unverified (registry)
+- `skill.notes.community` — ✅ verified (registry; Apache-2.0, active repo)
 
 ## P0 tasks
 
 | Task | Status | Notes |
 | --- | --- | --- |
-| T-recip-001 — right-of-reply eligibility and dispute path | ready | blocked on T-skill-001 |
+| T-recip-001 — right-of-reply eligibility and dispute path | ready | unblocked by sweep 2026-10-16 |
 
 ## Tools
 
@@ -20,5 +20,5 @@ search_web, note_rank_sim, cite_source, notify_channel, git_ops.
 
 ## Next unblock
 
-T-skill-001 completes → eligibility rules with edge cases, abuse-resistant
-(no claim-spam), specified in `docs/spec/services/response.md`.
+Skill verified. Eligibility rules with edge cases, abuse-resistant (no
+claim-spam), specified in `docs/spec/services/response.md`.

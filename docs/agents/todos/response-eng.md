@@ -6,7 +6,7 @@
 
 ## Skills
 
-- `skill.notes.community` — unverified (registry)
+- `skill.notes.community` — ✅ verified (registry; Apache-2.0)
 
 ## P0 tasks
 

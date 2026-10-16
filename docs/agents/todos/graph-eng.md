@@ -7,7 +7,7 @@
 
 ## Skills
 
-- `skill.crdt.automerge` — unverified (registry)
+- `skill.crdt.automerge` — ✅ verified (registry; MIT)
 
 ## P0 tasks
 
@@ -21,4 +21,4 @@ search_web, run_code, verify_claim, git_ops.
 
 ## Next unblock
 
-T-skill-001 (automerge verdict) and P1 social-graph milestone.
+Skill verified. Social graph service lands in P1.

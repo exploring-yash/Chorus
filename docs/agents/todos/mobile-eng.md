@@ -6,7 +6,7 @@
 
 ## Skills
 
-- `skill.client.react` — unverified (registry; React Native path)
+- `skill.client.react` — ✅ verified (registry; React Native path, pin ≥19.3.1)
 
 ## P0 tasks
 
@@ -20,5 +20,5 @@ search_web, run_code, git_ops.
 
 ## Next unblock
 
-T-skill-001 and the P1 mobile milestone (WebRTC limits on mobile are an open
-question in the client spec).
+Skill verified. Mobile client lands in P1 (WebRTC limits on mobile remain an
+open question in the client spec).

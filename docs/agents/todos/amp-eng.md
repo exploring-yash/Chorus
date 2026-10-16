@@ -6,14 +6,14 @@
 
 ## Skills
 
-- `skill.policy.opa` — unverified (registry)
-- `skill.policy.cedar` — unverified (registry)
+- `skill.policy.opa` — ✅ verified (registry; Apache-2.0, CNCF-graduated, current CVEs fixed)
+- `skill.policy.cedar` — ✅ verified (registry; Apache-2.0, core Rust crate clean)
 
 ## P0 tasks
 
 | Task | Status | Notes |
 | --- | --- | --- |
-| T-amp-001 — choose the amplification policy DSL | backlog | blocked on T-skill-001 |
+| T-amp-001 — choose the amplification policy DSL | ready | unblocked by sweep 2026-10-16 |
 
 ## Tools
 
@@ -21,5 +21,5 @@ policy_eval, search_web, run_code, git_ops.
 
 ## Next unblock
 
-T-skill-001 completes → ADR-0008: Rego vs Cedar vs purpose-built, expressing
-all three tiers + obligations + expiry.
+Skills verified. ADR-0008: Rego vs Cedar vs purpose-built, expressing all
+three tiers + obligations + expiry.

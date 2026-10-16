@@ -6,7 +6,7 @@
 
 ## Skills
 
-- `skill.kt.tras` — unverified (registry)
+- `skill.kt.tras` — ✅ verified (registry; Apache-2.0, v1.8.0)
 
 ## P0 tasks
 

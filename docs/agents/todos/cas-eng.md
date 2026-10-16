@@ -6,7 +6,7 @@
 
 ## Skills
 
-- `skill.storage.minio` — unverified (registry; AGPL flag → legal review)
+- `skill.storage.minio` — ⚠️ reference-only (registry; AGPL-3.0-only, repo archived, source-only distribution; evaluate SeaweedFS/Garage)
 
 ## P0 tasks
 
@@ -20,5 +20,6 @@ search_web, run_code, cost_estimate, git_ops.
 
 ## Next unblock
 
-T-skill-001 (MinIO consumption verdict: standalone service vs vendored) and
-T-video-001.
+MinIO is reference-only: run a CAS backing-store evaluation (SeaweedFS,
+Garage, or an S3-compatible managed service) before the P1 video pipeline;
+results land in T-video-001.

@@ -6,9 +6,8 @@
 
 ## Skills
 
-- `skill.ffmpeg.transcode` — unverified (registry; LGPL/GPL-part analysis
-  required)
-- `skill.codec.svt-av1` — unverified (registry)
+- `skill.ffmpeg.transcode` — ✅ verified (registry; LGPL build via libvpx/libsvtav1/OpenH264; libx264 forces GPL → separate process)
+- `skill.codec.svt-av1` — ✅ verified (registry; pin ≥ v4.2.0)
 
 ## P0 tasks
 
@@ -22,4 +21,5 @@ transcode_test, search_web, run_code, git_ops.
 
 ## Next unblock
 
-T-skill-001 (FFmpeg build-path verdict) and T-video-001 cost model.
+Skills verified (FFmpeg build-path rule recorded). Transcode farm lands in
+P1 after T-video-001's cost model.

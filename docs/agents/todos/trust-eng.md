@@ -6,8 +6,7 @@
 
 ## Skills
 
-- `skill.safety.csam` — unverified (registry; proprietary option flagged —
-  open alternatives required)
+- `skill.safety.csam` — ⚠️ reference-only (registry; PhotoDNA proprietary partnership path; open layer = ThreatExchange ✅ BSD-3 + imagehash BSD-2; pHash GPL-3.0 reference-only)
 
 ## P0 tasks
 
@@ -21,5 +20,6 @@ search_web, fetch_url, git_ops.
 
 ## Next unblock
 
-T-skill-001 (CSAM tooling verdict: reference-only + open alternatives) and
-the P2 trust & safety milestone.
+Vetted: open perceptual-hash layer on ThreatExchange (PDQ/TMK) + imagehash;
+NCMEC hash-set partnership tracked separately. Illegal-content pipeline lands
+in P2.

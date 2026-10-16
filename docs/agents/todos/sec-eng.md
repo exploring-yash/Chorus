@@ -6,15 +6,15 @@
 
 ## Skills
 
-- `skill.crypto.ed25519` — unverified (registry)
-- `skill.did.w3c` — unverified (registry)
-- `skill.kt.tras` — unverified (registry)
+- `skill.crypto.ed25519` — ✅ verified (registry; audit caveat on v3 rewrite)
+- `skill.did.w3c` — ✅ verified (registry; W3C-20150513)
+- `skill.kt.tras` — ✅ verified (registry; Apache-2.0)
 
 ## P0 tasks
 
 | Task | Status | Notes |
 | --- | --- | --- |
-| T-proto-003 — identity threat model (key compromise, rotation race, notary collusion) | backlog | blocked on T-skill-001 |
+| T-proto-003 — identity threat model (key compromise, rotation race, notary collusion) | ready | unblocked by sweep 2026-10-16 |
 
 ## Tools
 
@@ -22,5 +22,5 @@ crypto_review, threat_model, search_web, git_ops.
 
 ## Next unblock
 
-T-skill-001 → STRIDE threat model in `docs/security/tm-identity.md`,
+Skills verified. STRIDE threat model in `docs/security/tm-identity.md`,
 findings mapped to SECURITY.md severities.
