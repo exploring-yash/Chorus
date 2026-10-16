@@ -14,7 +14,7 @@ dependency. Remaining blockers:
 
 | # | Blocker | State | Unblocks with |
 | --- | --- | --- | --- |
-| 1 | Skills verified | **done** — awaiting USER sign-off of the vetted registry | user approval (kickoff Q2) |
+| 1 | Skills verified | **done** — USER approved the vetted registry 2026-10-16 | — |
 | 2 | Todos split per agent | **done** — 33 files in `docs/agents/todos/` | — |
 | 3 | Agent keys not provisioned | `agents/keys/` empty (procedure documented) | §14.4 — one Ed25519 `.pub` per agent |
 | 4 | Agent graph not running | no agents instantiated | paste ORCHESTRATION_PROMPT into a DeepSeek session (or run via workflow tooling) |
@@ -87,9 +87,8 @@ process (libx264 forces GPL build); pin @noble/ed25519 ≥3.2.0; React ≥19.3.1
 
 ## What "ready" means (exit criteria)
 
-1. ✅ Librarian sweep done (this update).
-2. ⏳ **USER signs off the vetted registry** (kickoff Q2) — this is the
-   current gate.
+1. ✅ Librarian sweep done.
+2. ✅ USER approved the vetted registry (kickoff Q2), 2026-10-16.
 3. ⏳ `agents/keys/<agent>.pub` provisioned (SecEng-reviewed) — procedure in
    `agents/keys/README.md`.
 4. ⏳ Agent graph instantiated; first standup reported; three kickoff
@@ -98,6 +97,7 @@ process (libx264 forces GPL build); pin @noble/ed25519 ≥3.2.0; React ≥19.3.1
 
 ## Next step
 
-Present the vetted registry to the USER. On sign-off: provision agent keys,
-then instantiate the graph (paste ORCHESTRATION_PROMPT into a DeepSeek
-session or run via workflow tooling).
+Provision agent keys at instantiation, then instantiate the graph (paste
+ORCHESTRATION_PROMPT into a DeepSeek session or run via workflow tooling).
+Spec tasks T-proto-001/003, T-fed-001, T-video-001, T-recip-001, T-amp-001,
+T-mod-001 are `ready` and unblocked.

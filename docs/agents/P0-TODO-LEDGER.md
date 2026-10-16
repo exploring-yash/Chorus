@@ -84,7 +84,7 @@ ledger:
                              "GPL/AGPL entries carry legal notes",
                              "Verifier co-sign"]
       artifacts: [skills/registry.yaml]
-      note: "Sweep 2026-10-16: 17 verified, 3 reference-only, 0 rejected, 0 unverified. AWAITING USER SIGN-OFF per kickoff Q2 before any agent builds on a dependency."
+      note: "Sweep 2026-10-16: 17 verified, 3 reference-only, 0 rejected, 0 unverified. USER APPROVED 2026-10-16 (kickoff Q2) — agents may build on verified skills."
       created_by: Conductor
 
     # ── Pod 1: protocol & identity ──────────────────────────────────────────
@@ -235,8 +235,7 @@ ledger:
 - `T-repo-003` and `T-repo-004` are **human tasks** (GitHub UI); Conductor
   must not block the graph on them — agents continue with `ready` tasks.
 - **Sign-off gate (kickoff Q2):** the vetted registry
-  (`skills/registry.yaml`, sweep 2026-10-16) awaits USER approval before any
-  agent builds on a dependency. All `ready` skill-gated tasks execute only
-  after that approval.
+  (`skills/registry.yaml`, sweep 2026-10-16) was APPROVED by the USER on
+  2026-10-16. All `ready` skill-gated tasks may now execute.
 - Everything above is P0: no production code. The exit criteria: every
   interface signed off, skills vetted (done), CI green.

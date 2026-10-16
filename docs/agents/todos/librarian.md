@@ -25,6 +25,6 @@ Weekly skill refresh; pushes updates to all agents.
 
 ## Next unblock
 
-USER signs off the vetted registry (kickoff Q2) → agents may build on
-verified skills. Weekly re-vet of pin versions (React 19.3.x, @noble/ed25519
-3.2.x, FFmpeg point releases) thereafter.
+USER approved the registry 2026-10-16. Weekly re-vet of pin versions
+(React 19.3.x, @noble/ed25519 3.2.x, FFmpeg point releases) and any
+reference-only reevaluation (MinIO alternatives) continues.
