@@ -26,6 +26,7 @@ reachable from here (discoverability rule, per docs/agents/README.md).
 ## Operations
 
 - [agents/](agents/README.md) — agent-orchestration build system
+- [agents/README.md](agents/README.md) · [agents/READINESS.md](agents/READINESS.md) — who the agents are and whether they're ready
 - [agents/P0-TODO-LEDGER.md](agents/P0-TODO-LEDGER.md) — seeded P0 task ledger
 - [ops/repo-setup-checklist.md](ops/repo-setup-checklist.md) — rulesets, labels, branch protection
 - [issues/](issues/README.md) — good-first-issue drafts ready to post

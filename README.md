@@ -87,6 +87,11 @@ bolt-on, not a rewrite.
 - Documentation: [CC BY 4.0](LICENSE-docs)
 - Contributions require a [Developer Certificate of Origin](DCO.txt) sign-off — no CLA.
 
+## Funding
+
+Chorus is unfunded and volunteer-run. Funding is neutral and cannot buy
+influence or amplification — see [FUNDING.md](FUNDING.md).
+
 ## Naming conventions
 
 - Repository/slug: `chorus`
