@@ -18,6 +18,23 @@ protocol and services, and calendar versioning (`YYYY.MM`) for clients.
 - CI gate set: commitlint, markdownlint, yamllint, gitleaks, DCO check, license check, docs-frontmatter check, link check.
 - Issue templates (bug, feature, spec change) and PR template.
 - Placeholders for `protocol/`, `services/`, `clients/`, `infra/`, `agents/`.
+- FUNDING.md (neutral funding posture) and the agent readiness board.
+- Per-agent todo files (`docs/agents/todos/`) and key-provisioning procedure.
+- Kickoff bundle: repo-setup checklist, P0 todo ledger seed, `tools/gh-labels.sh`, five good-first-issue drafts.
+
+### Added (P0 — Librarian sweep, USER-approved 2026-10-16)
+
+- `skills/registry.yaml` vetted: 17 verified, 3 reference-only (PeerTube AGPL, MinIO AGPL + archived, PhotoDNA proprietary), 0 rejected, with citations and consumption rules (FFmpeg separate-process, @noble/ed25519 ≥3.2.0, React ≥19.3.1, WebTorrent ≥3.0.x, OTel JS SDK ≥2.8.0, sortition pinned to rand WeightedIndex).
+
+### Added (P0 — spec wave 1, 2026-10-16)
+
+- ADR-0007 (proposed): SignedObject canonicalization = JCS (RFC 8785); Node floor 20 → 22.
+- ADR-0008 (proposed): amplification policy DSL = Cedar via @cedar-policy/cedar-wasm + TS evidence layer.
+- ADR-0009 (proposed): firehose framing = JSON text frames over WebSocket.
+- `docs/security/tm-identity.md`: STRIDE threat model, 18 threats (2 Critical, 12 High).
+- `docs/costs.md`: video pipeline cost model — egress 85% / storage 13% / transcode 2%; lazy-dominant hybrid policy.
+- Spec updates: `federation.md` v0.2.0 (R1–R5 resolved), `moderation.md` v0.2.0 (jury design + dry-run), `response.md` v0.2.0 (right-of-reply eligibility), `video-pipeline.md` v0.2.0.
+- Handoff notes for all seven wave tasks under `docs/handoffs/`.
 
 ### Security
 

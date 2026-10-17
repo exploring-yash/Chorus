@@ -27,7 +27,7 @@ wired to the CI pipeline in P1.
 
 | Phase | Status |
 | --- | --- |
-| P0 — foundation | **in progress** |
+| P0 — foundation | **in progress** — scaffold ✅ · skill sweep ✅ (USER-approved) · spec wave 1 ✅ (7 tasks, 2026-10-16) · remaining: lazy-consensus windows on ADR-0007/0008/0009, T-proto-002 test vectors, T-client-001, T-legal-001, human GitHub tasks |
 | P1 — Option A core | not started |
 | P2 — amplification + moderation | not started |
 | P3 — Option B identity | not started |

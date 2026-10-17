@@ -37,13 +37,13 @@ dependency. Remaining blockers:
 
 | Agent | Pod | Skills | Tasks | Status |
 | --- | --- | --- | --- | --- |
-| ProtoLead | 1 | did.w3c ✅, crypto.ed25519 ✅ | T-proto-001 ready, T-proto-002 backlog | **unblocked** |
-| SecEng | 7 | did.w3c ✅, crypto.ed25519 ✅, kt.tras ✅ | T-proto-003 ready | **unblocked** |
-| FedLead | 2 | activitypub.spec ✅, atproto ✅, reference.peertube ⚠️ | T-fed-001 ready | **unblocked** |
-| VideoLead | 3 | ffmpeg.transcode ✅, codec.svt-av1 ✅ | T-video-001 ready | **unblocked** |
-| RecipLead | 4 | notes.community ✅ | T-recip-001 ready | **unblocked** |
-| AmpEng | 4 | policy.opa ✅, policy.cedar ✅ | T-amp-001 ready | **unblocked** |
-| JuryEng | 5 | moderation.sortition ✅ (pinned: rand) | T-mod-001 ready | **unblocked** |
+| ProtoLead | 1 | did.w3c ✅, crypto.ed25519 ✅ | T-proto-001 done, T-proto-002 backlog | **unblocked** |
+| SecEng | 7 | did.w3c ✅, crypto.ed25519 ✅, kt.tras ✅ | T-proto-003 done | **unblocked** |
+| FedLead | 2 | activitypub.spec ✅, atproto ✅, reference.peertube ⚠️ | T-fed-001 done | **unblocked** |
+| VideoLead | 3 | ffmpeg.transcode ✅, codec.svt-av1 ✅ | T-video-001 done | **unblocked** |
+| RecipLead | 4 | notes.community ✅ | T-recip-001 done | **unblocked** |
+| AmpEng | 4 | policy.opa ✅, policy.cedar ✅ | T-amp-001 done | **unblocked** |
+| JuryEng | 5 | moderation.sortition ✅ (pinned: rand) | T-mod-001 done | **unblocked** |
 | UXRes | 6 | — | T-client-001 backlog | not skill-gated |
 | LegalEng | 7 | — | T-legal-001 backlog | not skill-gated |
 

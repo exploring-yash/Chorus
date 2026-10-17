@@ -94,7 +94,7 @@ ledger:
       pod: 1
       phase: P0
       priority: P0
-      status: ready
+      status: done
       tools_required: [search_web, run_code]
       skills_required: [skill.did.w3c, skill.crypto.ed25519]
       verification_criteria: ["ADR accepted", "reference implementation snippet",
@@ -123,7 +123,7 @@ ledger:
       pod: 1
       phase: P0
       priority: P1
-      status: ready
+      status: done
       tools_required: [threat_model]
       skills_required: [skill.did.w3c, skill.kt.tras]
       verification_criteria: ["STRIDE complete", "findings map to SECURITY.md severities"]
@@ -137,7 +137,7 @@ ledger:
       pod: 2
       phase: P0
       priority: P1
-      status: ready
+      status: done
       tools_required: [search_web, fetch_url, cost_estimate]
       skills_required: [skill.activitypub.spec, skill.atproto]
       verification_criteria: ["each open question gets an ADR or a tracked decision"]
@@ -151,7 +151,7 @@ ledger:
       pod: 3
       phase: P0
       priority: P1
-      status: ready
+      status: done
       tools_required: [search_web, cost_estimate]
       skills_required: [skill.ffmpeg.transcode, skill.codec.svt-av1]
       verification_criteria: ["cost-per-video-minute model reviewed by SREEng + DataEng"]
@@ -165,7 +165,7 @@ ledger:
       pod: 4
       phase: P0
       priority: P0
-      status: ready
+      status: done
       tools_required: [search_web]
       skills_required: [skill.notes.community]
       verification_criteria: ["eligibility rules specified with edge cases",
@@ -179,7 +179,7 @@ ledger:
       pod: 4
       phase: P0
       priority: P1
-      status: ready
+      status: done
       tools_required: [run_code, policy_eval]
       skills_required: [skill.policy.opa, skill.policy.cedar]
       verification_criteria: ["DSL can express all three tiers + obligations + expiry"]
@@ -193,7 +193,7 @@ ledger:
       pod: 5
       phase: P0
       priority: P1
-      status: ready
+      status: done
       tools_required: [jury_simulate]
       skills_required: [skill.moderation.sortition]
       verification_criteria: ["simulation shows cross-community weighting works",
