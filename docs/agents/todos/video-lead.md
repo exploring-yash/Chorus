@@ -14,7 +14,7 @@
 
 | Task | Status | Notes |
 | --- | --- | --- |
-| T-video-001 — transcode cost model (lazy vs eager, AV1 hardware, CDN/P2P split) | ready | unblocked by sweep 2026-10-16 |
+| T-video-001 — transcode cost model (lazy vs eager, AV1 hardware, CDN/P2P split) | done | docs/costs.md; handoff docs/handoffs/T-video-001.md |
 
 ## Tools
 

@@ -17,6 +17,7 @@ reachable from here (discoverability rule, per docs/agents/README.md).
 - [spec/system-overview.md](spec/system-overview.md) — Option A/B architecture summary
 - [spec/roadmap.md](spec/roadmap.md) — phases P0–P4
 - [spec/protocol.md](spec/protocol.md) — protocol skeleton (signed objects, DIDs, federation)
+- [costs.md](costs.md) — video pipeline cost model (pricing snapshot 2026-10-16)
 - [spec/services/](spec/services/README.md) — per-service specs
 
 ## Decisions
