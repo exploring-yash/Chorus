@@ -228,6 +228,50 @@ ledger:
       verification_criteria: ["trademark outcome recorded in ADR-0005"]
       artifacts: [docs/adr/ADR-0005-project-naming-chorus.md]
       created_by: Conductor
+
+    # ── Cross-spec actions surfaced by the wave-1 task merges ────────────────
+    - id: T-proto-004
+      title: "Add ClaimContest and responseEligibility objects to protocol.md §3"
+      owner: ProtoLead
+      pod: 1
+      phase: P0
+      priority: P1
+      status: backlog
+      depends_on: [T-recip-001]
+      tools_required: [write_file, sign_artifact]
+      skills_required: [skill.did.w3c]
+      verification_criteria: ["object schemas specified with verification rules",
+                             "consistent with ADR-0007 JCS canonicalization"]
+      artifacts: [docs/spec/protocol.md]
+      created_by: Conductor
+
+    - id: T-proto-005
+      title: "Register RelayStats as a protocol.md §3 object type"
+      owner: ProtoLead
+      pod: 1
+      phase: P0
+      priority: P2
+      status: backlog
+      depends_on: [T-fed-001]
+      tools_required: [write_file]
+      skills_required: [skill.did.w3c]
+      verification_criteria: ["RelayStats schema signed off by FedLead"]
+      artifacts: [docs/spec/protocol.md]
+      created_by: Conductor
+
+    - id: T-identity-001
+      title: "Spec the name-path identity attestation capability (identity.md)"
+      owner: IdentityEng
+      pod: 1
+      phase: P1
+      priority: P1
+      status: backlog
+      depends_on: [T-recip-001]
+      tools_required: [search_web, write_file]
+      skills_required: [skill.did.plc]
+      verification_criteria: ["attestation flow specified incl. Option A interim (WebFinger/instance verification)"]
+      artifacts: [docs/spec/services/identity.md]
+      created_by: Conductor
 ```
 
 ## Notes for kickoff

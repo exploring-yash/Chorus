@@ -29,6 +29,18 @@ for f in "${files[@]}"; do
     continue
   fi
   block="$(awk 'NR==1 { next } /^---$/ { exit } { print }' "$f")"
+  case "$f" in
+    docs/handoffs/*)
+      # Handoff notes follow the orchestration prompt §13.6 schema.
+      for field in task_id from_agent to_agents status; do
+        if ! grep -qE "^${field}:" <<<"$block"; then
+          echo "FAIL $f: missing handoff field '$field'"
+          status=1
+        fi
+      done
+      continue
+      ;;
+  esac
   for field in "${REQUIRED_FIELDS[@]}"; do
     if ! grep -qE "^${field}:" <<<"$block"; then
       echo "FAIL $f: missing required frontmatter field '$field'"
