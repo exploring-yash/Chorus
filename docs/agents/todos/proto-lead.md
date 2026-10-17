@@ -13,8 +13,8 @@
 
 | Task | Status | Notes |
 | --- | --- | --- |
-| T-proto-001 — SignedObject canonicalization ADR | ready | unblocked by sweep 2026-10-16 |
-| T-proto-002 — first protocol test vector | backlog | depends on T-proto-001 |
+| T-proto-001 — SignedObject canonicalization ADR | done | ADR-0007 JCS; handoff docs/handoffs/T-proto-001.md |
+| T-proto-002 — first protocol test vector | ready | unblocked by T-proto-001; encode the JCS rules |
 
 ## Tools
 
@@ -22,5 +22,6 @@ search_web, run_code, sign_artifact, cite_source, notify_channel, git_ops.
 
 ## Next unblock
 
-Skills verified. Start the canonicalization evaluation (JCS vs CBOR) →
-ADR-0007.
+ADR-0007 proposed (awaiting lazy-consensus window). Author the first test
+vector (T-proto-002) with the JCS rules: re-ordering, duplicate keys, floats,
+non-UTF-8 negatives.
