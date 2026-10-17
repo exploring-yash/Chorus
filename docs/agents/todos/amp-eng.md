@@ -13,7 +13,7 @@
 
 | Task | Status | Notes |
 | --- | --- | --- |
-| T-amp-001 — choose the amplification policy DSL | ready | unblocked by sweep 2026-10-16 |
+| T-amp-001 — choose the amplification policy DSL | done | ADR-0008 Cedar; handoff docs/handoffs/T-amp-001.md |
 
 ## Tools
 
@@ -21,5 +21,5 @@ policy_eval, search_web, run_code, git_ops.
 
 ## Next unblock
 
-Skills verified. ADR-0008: Rego vs Cedar vs purpose-built, expressing all
-three tiers + obligations + expiry.
+ADR-0008 proposed (awaiting lazy-consensus window). P2: schema.cedar +
+evidence layer; needs the evidence schema from ResponseEng/RecipLead first.
