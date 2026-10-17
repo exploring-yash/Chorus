@@ -14,7 +14,7 @@
 
 | Task | Status | Notes |
 | --- | --- | --- |
-| T-proto-003 — identity threat model (key compromise, rotation race, notary collusion) | ready | unblocked by sweep 2026-10-16 |
+| T-proto-003 — identity threat model (key compromise, rotation race, notary collusion) | done | 18 threats; handoff docs/handoffs/T-proto-003.md |
 
 ## Tools
 
