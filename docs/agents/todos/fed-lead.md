@@ -14,7 +14,7 @@
 
 | Task | Status | Notes |
 | --- | --- | --- |
-| T-fed-001 — resolve federation open questions (firehose framing, relay economics, sync interest) | ready | unblocked by sweep 2026-10-16 |
+| T-fed-001 — resolve federation open questions (firehose framing, relay economics, sync interest) | done | ADR-0009 + spec v0.2.0; handoff docs/handoffs/T-fed-001.md |
 
 ## Tools
 
@@ -22,5 +22,5 @@ search_web, fetch_url, cost_estimate, cite_source, notify_channel, git_ops.
 
 ## Next unblock
 
-Skills verified. Each federation open question gets an ADR or a tracked
-decision in `docs/spec/services/federation.md`.
+ADR-0009 proposed (awaiting lazy-consensus window). P1 relay builds the v0
+envelope; funding formula decided at the P2 gate.
