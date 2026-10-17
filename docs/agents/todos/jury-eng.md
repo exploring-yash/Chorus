@@ -12,7 +12,7 @@
 
 | Task | Status | Notes |
 | --- | --- | --- |
-| T-mod-001 — dry-run a sortition jury (weighting + verdict signing) | ready | unblocked by sweep 2026-10-16 |
+| T-mod-001 — dry-run a sortition jury (weighting + verdict signing) | done | spec v0.2.0; handoff docs/handoffs/T-mod-001.md |
 
 ## Tools
 
