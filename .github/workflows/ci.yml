@@ -144,9 +144,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+  workflow-lint:
+    name: workflow syntax check (actionlint)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: raven-actions/actionlint@b2c081142d48083ced1b35912160cab58b91b816 # v2
+
   build-test:
     name: build and test (activates when code lands)
-    if: hashFiles('services/**/*.ts', 'clients/**/*.ts') != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -155,5 +161,9 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run build --if-present
-      - run: npm test --if-present
+      - name: Build (when service/client code exists)
+        if: hashFiles('services/**/*.ts', 'clients/**/*.ts') != ''
+        run: npm run build --if-present
+      - name: Test (when service/client code exists)
+        if: hashFiles('services/**/*.ts', 'clients/**/*.ts') != ''
+        run: npm test --if-present
