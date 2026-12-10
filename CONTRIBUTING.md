@@ -35,7 +35,7 @@ Look for issues labeled [`good first issue`](https://github.com/exploring-yash/C
 ```bash
 git clone https://github.com/exploring-yash/Chorus.git
 cd Chorus
-nvm use        # Node 20 (see .nvmrc)
+nvm use        # Node 22 (see .nvmrc)
 npm install
 npm run docs:lint    # markdown lint
 npm run lint:commits # commit message lint

@@ -636,7 +636,7 @@ tasks:
     pod: 0
     phase: P0
     priority_class: P1
-    status: blocked
+    status: done
     depends_on: [T-repo-006]
     spec_ref: docs/INDEX.md
     exit_criteria:
@@ -653,12 +653,12 @@ tasks:
     artifacts: [docs/adr/ADR-0007..0009, docs/spec/*, docs/INDEX.md, CONTRIBUTING.md]
     rank: 15
     hot: false
-    block_reason: "waiting on T-repo-006 (planning system lands first)"
-    blocked_by_task: T-repo-006
+    block_reason: null
+    blocked_by_task: null
     escalation: null
     notes: "includes type-in-envelope change (T-proto-006) and RFC 9421/peering notes."
     created_at: "2026-12-09T00:00:00Z"
-    completed_at: null
+    completed_at: "2026-12-09T00:00:00Z"
     last_updated: "2026-12-09T00:00:00Z"
     created_by: Conductor
 
@@ -791,7 +791,7 @@ tasks:
     pod: 1
     phase: P0
     priority_class: P0
-    status: ready
+    status: done
     depends_on: [T-proto-001]
     spec_ref: docs/spec/protocol.md
     adr_ref: [docs/adr/ADR-0007-canonicalization.md]
@@ -811,9 +811,9 @@ tasks:
     block_reason: null
     blocked_by_task: null
     escalation: null
-    notes: ""
+    notes: "landed with the docs-freshness sweep (2026-12-09)."
     created_at: "2026-12-09T00:00:00Z"
-    completed_at: null
+    completed_at: "2026-12-09T00:00:00Z"
     last_updated: "2026-12-09T00:00:00Z"
     created_by: Conductor
 

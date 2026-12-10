@@ -6,10 +6,10 @@ owner_agent: AmpEng
 authoring_agents: [AmpEng, RecommenderEng]
 reviewing_agents: [Verifier, LegalEng]
 human_signoff: null
-version: 0.1.0
+version: 0.2.0
 status: draft
 created_at: 2025-01-01T00:00:00Z
-updated_at: 2025-01-01T00:00:00Z
+updated_at: 2026-12-09T00:00:00Z
 supersedes: null
 superseded_by: null
 related: [docs.adr.0001, docs.spec.protocol]
@@ -62,8 +62,18 @@ AmplifyDecision for public reach. No decision = no public reach.
 
 ## Open questions
 
-1. Policy DSL: OPA/Rego vs. Cedar vs. a minimal purpose-built DSL.
-2. Obligation verification: how does the service *prove* a channel runs its
-   reciprocity mechanism (self-attestation + spot checks?).
-3. Expiry and renewal cadence.
-4. Appeals against denial (signed, logged, jury-eligible).
+1. ~~Policy DSL: OPA/Rego vs. Cedar vs. a minimal purpose-built DSL.~~
+   **Decided: Cedar** via `@cedar-policy/cedar-wasm` + TS evidence layer —
+   see ADR-0008 (accepted 2026-12-09).
+2. ~~Obligation verification~~ **Partially resolved:** the signed
+   `responseEligibility` snapshot (response.md §7.2) proves the mechanism
+   from the event stream; the concrete evidence schema + `entities.json`
+   decision fixtures are ADR-0008 open item 1 (P2 requirement: CI re-runs
+   `{policySetHash, entitiesHash, request} → decision`).
+3. Expiry and renewal cadence: **default 90 days**, renewable, aligned with
+   response.md §6.1 pin expiry. The appeals state machine (states,
+   deadlines) is defined by moderation.md v0.2.0 (L2 jury + SLA timeboxes).
+4. ~~Appeals against denial~~ **Closed by moderation.md v0.2.0:** a
+   deamplification is a moderation action appealable to a sortition jury;
+   `overturn` instructs the amplification service to restore the decision
+   within 24 h (safety floor excepted).

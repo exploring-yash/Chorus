@@ -7,9 +7,9 @@ authoring_agents: [AmpEng]
 reviewing_agents: [Verifier]
 human_signoff: null
 version: 1.0.0
-status: proposed
+status: accepted
 created_at: 2026-10-16T00:00:00Z
-updated_at: 2026-10-16T00:00:00Z
+updated_at: 2026-12-09T00:00:00Z
 supersedes: null
 superseded_by: null
 related: [docs.spec.services.amplification, docs.adr.0003]
@@ -143,7 +143,10 @@ engine so a swap stays bounded.
 ## Open items
 
 1. Spec Q2: the concrete "working reciprocity mechanism" evidence schema and
-   spot-check cadence — the evidence layer depends on it.
+   spot-check cadence — the evidence layer depends on it. **Tracked
+   (2026-12-09):** on P2, the policy engine must ship `entities.json`/
+   decision fixtures, and CI re-runs `{policySetHash, entitiesHash, request}
+   → decision` as test vectors (amplification.md Q2 carries the pointer).
 2. Spec Q3/Q4: expiry/renewal cadence and the appeals state machine (states,
    deadlines) referenced by the tier policies.
 3. Policy-set versioning and content hash in AmplifyDecision for

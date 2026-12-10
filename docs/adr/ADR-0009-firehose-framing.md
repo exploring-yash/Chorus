@@ -7,9 +7,9 @@ authoring_agents: [FedLead]
 reviewing_agents: [Verifier, SREEng]
 human_signoff: null
 version: 0.1.0
-status: proposed
+status: accepted
 created_at: 2026-10-16T00:00:00Z
-updated_at: 2026-10-16T00:00:00Z
+updated_at: 2026-12-09T00:00:00Z
 supersedes: null
 superseded_by: null
 related: [docs.spec.services.federation, docs.spec.protocol, docs.adr.0002, docs.adr.0003]
@@ -169,3 +169,16 @@ atproto-style cursors, backpressure, and compaction hooks.**
   dependency and ops cost to what should be a public protocol surface. (A
   relay's internal implementation may still use a queue internally — out of
   scope.)
+
+## Amendments on acceptance (2026-12-09)
+
+- **Relay ↔ relay peering (R6)** is explicitly **deferred to P4**; until
+  then the design assumes a single relay with the plurality metrics of
+  federation.md R2 already in place to detect dominance (task T-fed-002).
+- **Error frames** are bounded to ≤ 4 KB and are always terminal; consumers
+  MUST treat unknown error names as `ConsumerTooSlow`-class disconnects.
+- **Heartbeats:** relays MAY emit `{"op":1,"t":"#info","name":"ping"}` every
+  30 s idle; consumers should not treat pings as activity for lag metrics.
+- **permessage-deflate caveat:** if compression is ever enabled, it MUST NOT
+  be enabled on connections carrying moderation decisions — compressed
+  signed data is a BREACH-class oracle. Default stays off.

@@ -9,7 +9,7 @@ human_signoff: null
 version: 1.0.0
 status: accepted
 created_at: 2025-01-01T00:00:00Z
-updated_at: 2025-01-01T00:00:00Z
+updated_at: 2026-12-09T00:00:00Z
 supersedes: null
 superseded_by: null
 related: [docs.spec.roadmap]
@@ -53,3 +53,10 @@ shares a language with the web/mobile clients the project needs regardless.
   earlier than necessary.
 - **Polyglot per service immediately** — matches the design doc exactly but
   maximizes friction exactly when the project most needs contributors.
+
+## Amendment (2026-12-09, per ADR-0007)
+
+The Node runtime floor is **22**, not 20: the pinned canonicalizer
+(`canonicalize` ^5.1.0) requires Node ≥ 22, consistent with the WebTorrent
+skill requirement. `.nvmrc` and `package.json` `engines` were bumped
+accordingly (commit `cb1885e`).

@@ -9,7 +9,7 @@ human_signoff: null
 version: 0.1.0
 status: accepted
 created_at: 2025-01-01T00:00:00Z
-updated_at: 2025-01-01T00:00:00Z
+updated_at: 2026-12-09T00:00:00Z
 supersedes: null
 superseded_by: null
 related: [docs.adr.0006]
@@ -29,7 +29,7 @@ wired to the CI pipeline in P1.
 
 | Phase | done/total | active | blocked | queue head |
 | --- | --- | --- | --- | --- |
-| P0 | 12/27 | 2 | 2 | T-proto-006, T-proto-007, T-repo-008 |
+| P0 | 14/27 | 2 | 1 | T-proto-007, T-repo-009, T-proto-002 |
 | P1 | 0/3 | 0 | 0 | — |
 | P2 | 0/1 | 0 | 0 | — |
 | P4 | 0/2 | 0 | 0 | — |
@@ -37,11 +37,11 @@ wired to the CI pipeline in P1.
 | Metric | Value |
 | --- | --- |
 | total tasks | 33 |
-| done | 12 |
-| blocked | 2 |
+| done | 14 |
+| blocked | 1 |
 | escalation rate | 0% |
 | tasks missing four_point.pro_gap | 0 |
-| queue length | 9 |
+| queue length | 7 |
 
 <!-- END plan-generated -->
 

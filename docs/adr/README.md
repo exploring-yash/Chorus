@@ -14,6 +14,6 @@ alternatives). Anyone may propose an ADR; acceptance follows GOVERNANCE.md §3
 | [ADR-0004](ADR-0004-licensing-apache-ccby-dco.md) | Apache-2.0 code + CC-BY-4.0 docs + DCO, no CLA | accepted |
 | [ADR-0005](ADR-0005-project-naming-chorus.md) | Project name: Chorus | accepted |
 | [ADR-0006](ADR-0006-repository-operations-github-trunk-ci.md) | GitHub, trunk-based dev, signed commits, full CI gates | accepted |
-| [ADR-0007](ADR-0007-canonicalization.md) | SignedObject canonicalization: JCS (RFC 8785) | proposed |
-| [ADR-0008](ADR-0008-policy-dsl.md) | Amplification policy DSL: Cedar + TS evidence layer | proposed |
-| [ADR-0009](ADR-0009-firehose-framing.md) | Firehose framing: JSON text frames over WebSocket | proposed |
+| [ADR-0007](ADR-0007-canonicalization.md) | SignedObject canonicalization: JCS (RFC 8785) | accepted |
+| [ADR-0008](ADR-0008-policy-dsl.md) | Amplification policy DSL: Cedar + TS evidence layer | accepted |
+| [ADR-0009](ADR-0009-firehose-framing.md) | Firehose framing: JSON text frames over WebSocket | accepted |

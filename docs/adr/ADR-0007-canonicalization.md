@@ -6,10 +6,10 @@ owner_agent: ProtoLead
 authoring_agents: [ProtoLead]
 reviewing_agents: [Verifier]
 human_signoff: null
-version: 1.0.0
-status: proposed
+version: 1.1.0
+status: accepted
 created_at: 2026-10-16T00:00:00Z
-updated_at: 2026-10-16T00:00:00Z
+updated_at: 2026-12-09T00:00:00Z
 supersedes: null
 superseded_by: null
 related: [docs.spec.protocol, docs.adr.0003]
@@ -94,9 +94,11 @@ SHA-256( UTF-8( JCS(content) ) ) )`.**
    the 64-character lowercase hex string (encoding is revisitable — see Open
    items).
 4. **Signing (same canonicalizer, same rules):** `signature` is Ed25519 over
-   the SHA-256 digest of `JCS({author, prev, timestamp, content})` — the
+   the SHA-256 digest of `JCS({type, author, prev, timestamp, content})` — the
    envelope named by protocol.md §2's comment; the signature string is
-   base64url-encoded *(reasoning: multibase/JWS convention)*.
+   base64url-encoded *(reasoning: multibase/JWS convention)*. `type` was
+   added to the signed envelope on acceptance (2026-12-09, open item 1
+   resolution): without it, a `Response` signature replays as a `Follow`.
 
 ### Libraries (all versions verified against the npm registry on 2026-10-16)
 
@@ -156,12 +158,12 @@ SHA-256( UTF-8( JCS(content) ) ) )`.**
 
 ## Open items
 
-1. **Signature envelope completeness** — protocol.md §2 signs
-   content+prev+author+timestamp but not `type`; include `type` (recommended,
-   prevents type-swap replay) before the first test vectors freeze.
+1. ~~Signature envelope completeness — `type` unsigned~~ **Resolved
+   (2026-12-09):** `type` is now in the signed envelope; protocol.md §2
+   updated (task T-proto-006). Prevents type-swap replay.
 2. **Non-TS implementations** — the Rust hot path (ADR-0003) needs a JCS
    implementation validated against the RFC 8785 vectors; none vetted as of
-   2026-10-16.
+   2026-12-09 (tracked in T-skill-002).
 3. **`id` string encoding** — lowercase hex today; reconsider multibase CIDv1
    (sha2-256 multihash) alignment with the delivery-layer CAS (protocol.md
    §5) before the Option B firehose lands.

@@ -132,8 +132,11 @@ attestation service binding the DID to the named real-world identity.
 Name-path claims are **not** auto-eligible: the moderation service confirms
 the attestation before pinning (72 h target). *Dependency:* this attestation
 capability is not yet specified in identity.md — P1 task for IdentityEng;
-Option A interim is WebFinger/instance-based verification. The precedent for
-covering "named or designated" subjects is French law (see Precedents, LCEN).
+Option A interim is WebFinger/instance-based verification. **Gate:** until
+T-identity-001 ships, name-path claims are `blocked` in the claim flow —
+clients must not present the DID path and the name path as equivalent
+eligibility. The precedent for covering "named or designated" subjects is
+French law (see Precedents, LCEN).
 
 2.5 **One slot per subject.** Each mentioned DID holds at most one pinned
 slot per video version, however many times it is mentioned.

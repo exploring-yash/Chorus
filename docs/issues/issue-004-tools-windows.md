@@ -10,7 +10,7 @@ human_signoff: null
 version: 0.1.0
 status: draft
 created_at: 2025-01-01T00:00:00Z
-updated_at: 2025-01-01T00:00:00Z
+updated_at: 2026-12-09T00:00:00Z
 supersedes: null
 superseded_by: null
 related: [docs.adr.0006]

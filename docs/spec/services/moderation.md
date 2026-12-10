@@ -150,7 +150,10 @@ the operator's trustworthiness is irrelevant.
   backfill dropouts in draw order).
 - High-reach: 12 members + 3 alternates. High-reach = the action under
   review removes or downgrades a `public`-tier AmplifyDecision, or the
-  content passed 100,000 impressions in the trailing 24 h.
+  content passed 100,000 impressions in the trailing 24 h. *Impressions
+  metric: DEFERRED — to be defined from signed view events or relay counts
+  before P2 (tracked in amplification.md Q3); until then only the
+  AmplifyDecision downgrade/revocation trigger is operative.*
 
 **Majority guard:** if any single community holds ≥ ⌈n/2⌉ seats (4 of 7;
 6 of 12), discard and redraw with `seed' = SHA-256(seed ‖ counter)`.

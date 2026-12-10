@@ -22,7 +22,7 @@ reachable from here (discoverability rule, per docs/agents/README.md).
 
 ## Decisions
 
-- [adr/](adr/README.md) — Architecture Decision Records (ADR-0001 … ADR-0006)
+- [adr/](adr/README.md) — Architecture Decision Records (ADR-0001 … ADR-0009)
 
 ## Planning
 

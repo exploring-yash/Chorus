@@ -143,10 +143,21 @@ PeerTube-compatible consumers. PeerTube is reference-only (AGPL — no
 vendoring or derivation, per skills/registry.yaml `skill.reference.peertube`):
 interop by observing its public behavior, never by copying code. Both AP
 activities are projections of one underlying SignedObject (same content
-hash); idempotency by object id prevents double ingestion. Server-to-server
-inbox fan-out uses HTTP Signatures. Hardening from day one per
-`skill.activitypub.spec`: SSRF protection on all outbox/inbox fetches and
-signature-normalization-spoofing defense.
+hash); idempotency by object id prevents double ingestion. Signatures:
+**RFC 9421 HTTP Message Signatures** for new deployments, with legacy
+draft-cavage HTTP Signatures retained for Mastodon interop; a mandatory
+`Digest` header on every inbox POST. Conformance checklist (normative for
+the P1 service): (1) inbox dedup by object id, (2) actor documents
+generated from DID documents and signed, (3) Note/Video projection rules
+per this section, (4) SSRF protection on all outbox/inbox fetches, (5)
+signature-normalization-spoofing defense (verify over the exact bytes
+received). Hardening per `skill.activitypub.spec` §B security
+considerations.
+
+**R6 — Relay peering (DEFERRED to P4, per ADR-0009 amendments).** Until
+P4, the design assumes a single relay; the plurality metrics of R2 remain
+active so dominance is detected before peering is ever needed. Peering
+semantics are specified in T-fed-002.
 
 ## Open questions
 

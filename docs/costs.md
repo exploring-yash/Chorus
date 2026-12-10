@@ -158,6 +158,26 @@ Note: on a zero-egress CDN (R2) P2P saves $0 in egress — its value there is
 latency and sovereignty, not cost. On metered egress (CloudFront $0.085/GB)
 the same 30% offload saves $2.72/video net — see §7.
 
+### 3.1 API request and fill costs (added 2026-12-09)
+
+The 2-second CMAF segment choice means ~300 segments × 3 rungs ≈ 900
+objects per video. On S3-backed stores the lazy path adds per-view GET
+fees: S3 charges $0.0004 per 1k GET and $0.005 per 1k PUT (AWS price-list
+rows, same citations as §1/§2). A 1,000-view video therefore pays roughly
+$0.36 in S3 GET fees on the lazy path (R2/B2 charge no request fees —
+another reason they are the P1 choices). Origin-fill egress is the second
+missing line: CDN cache misses pull from the origin store; on B2 that
+egress is free only up to 3× average storage, then $0.01/GB. The model
+treats CDN-served bytes as free-at-edge; at high miss rates (cold long
+tail) up to the full egress amount can reappear as fill. Both lines are
+tracked in T-video-002, together with the segment-size tradeoff (larger
+segments cut request fees and raise first-view latency — the 2 s choice
+was never justified against this axis).
+
+**Re-pricing cadence:** this snapshot is dated 2026-10-16. DataEng re-prices
+the model quarterly against the AWS Price List API and the R2/B2/Bunny
+pricing pages; the next re-price is due 2027-01 (tracked in T-video-002).
+
 ## 4. Lazy vs eager
 
 Costs per 10-min upload at spot (per-video-minute: H.264 $0.00064, VP9

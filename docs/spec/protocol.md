@@ -9,7 +9,7 @@ human_signoff: null
 version: 0.1.0
 status: draft
 created_at: 2025-01-01T00:00:00Z
-updated_at: 2025-01-01T00:00:00Z
+updated_at: 2026-12-09T00:00:00Z
 supersedes: null
 superseded_by: null
 related: [docs.adr.0002, docs.adr.0005]
@@ -50,7 +50,7 @@ interface SignedObject {
   content: unknown;        // type-specific payload
   prev: string | null;     // previous object hash (auditability chain)
   timestamp: string;       // ISO 8601
-  signature: string;       // Ed25519 over content + prev + author + timestamp
+  signature: string;       // Ed25519 over JCS({type, author, prev, timestamp, content}) — ADR-0007 (type added 2026-12-09, T-proto-006)
 }
 ```
 
@@ -91,14 +91,22 @@ instance feeds + third-party recommenders (AppView), instance policy engine
 
 ## 5. Delivery (protocol-agnostic)
 
-Renditions are content-addressed chunks with a Merkle root in the manifest.
+Renditions are content-addressed chunks; the manifest lists per-chunk
+SHA-256 hashes (video-pipeline.md). A Merkle tree over chunks is deferred
+to the P1 CAS implementation — protocol.md and video-pipeline.md must agree
+on the tree structure before it ships (tracked in the video pipeline spec).
 Delivery is CDN, P2P (WebRTC/WebTorrent), or IPFS — the client chooses by
 latency, cost, and privacy. P2P seeding earns bandwidth credits (Option B).
 
 ## 6. Open questions (review targets)
 
-1. Canonicalization format for `id` hashing (JCS? CBOR?) — needs a decision + test vectors.
+1. ~~Canonicalization format for `id` hashing~~ **Closed by ADR-0007
+   (JCS, accepted 2026-12-09).** Remaining: ingest enforcement + test
+   vectors (T-proto-002).
 2. `prev`-chain length limits and compaction strategy.
-3. DID document size limits and rotation replay windows.
-4. Firehose framing and backpressure semantics.
+3. Rotation replay windows — **tracked in T-proto-007** (72h unconfirmed-key
+   delay proposal from tm-identity open item 2).
+4. ~~Firehose framing and backpressure semantics~~ **Closed by ADR-0009
+   (accepted 2026-12-09).** Remaining: relay peering is deferred to P4
+   (T-fed-002); publish admission control at relays (federation.md).
 5. Cross-instance reply availability when the author's instance is down.

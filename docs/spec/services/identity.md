@@ -9,7 +9,7 @@ human_signoff: null
 version: 0.1.0
 status: draft
 created_at: 2025-01-01T00:00:00Z
-updated_at: 2025-01-01T00:00:00Z
+updated_at: 2026-12-09T00:00:00Z
 supersedes: null
 superseded_by: null
 related: [docs.spec.protocol, docs.adr.0002]
@@ -33,7 +33,8 @@ failure modes are existential: identity is the thing a ban cannot erase.
 
 ## Design points
 
-- Option A: `did:plc` + WebFinger `@user@instance → DID`; actors generated from DID documents.
+- Option A: `did:plc` + WebFinger `@user@instance → DID` (mapping per
+  RFC 7033 https://www.rfc-editor.org/rfc/rfc7033); actors generated from DID documents.
 - Option B: `did:chorus`; root/signing/rotation key hierarchy; M-of-N social recovery; no central authority.
 - Signing Ed25519, encryption X25519, audited libraries only (no hand-rolled crypto).
 - Key material never leaves the user's device or wallet; the service handles public material only.
@@ -41,8 +42,10 @@ failure modes are existential: identity is the thing a ban cannot erase.
 ## Open questions
 
 1. Rotation replay window: how long are superseded keys honored for verification?
+   **Tracked in T-proto-007** (proposal: 72h unconfirmed-key delay, one-window grace).
 2. Recovery UX without a central authority (what does a non-technical user do?).
-3. Delegation revocation semantics.
+3. Delegation revocation semantics. **Delegation scope/expiry schema tracked
+   in T-identity-002** (tm-identity T-12).
 4. DID document size budget and fetch fan-out.
 
 ## Threat model

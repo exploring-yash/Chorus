@@ -399,7 +399,9 @@ domain — re-points the mapping at an attacker-controlled DID. Followers'
 clients fetch the new actor document and silently render the attacker as the
 user. The precedent is direct: in 2024 Mastodon disclosed CVE-2024-23832,
 rated 9.4, where "Due to insufficient origin validation in all Mastodon,
-attackers can impersonate and take over any remote account" [c8]. did:plc
+attackers can impersonate and take over any remote account" [c8] (primary
+advisory: https://github.com/mastodon/mastodon/security/advisories/GHSA-3fjr-858r-92rw).
+did:plc
 encodes the same lesson at the spec level: the directory "does not
 cross-validate alsoKnownAs or service entries … This data should *not* be
 trusted without bi-directionally verification" [c4].
