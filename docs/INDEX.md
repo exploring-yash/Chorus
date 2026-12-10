@@ -50,3 +50,10 @@ reachable from here (discoverability rule, per docs/agents/README.md).
 - [postmortems/](postmortems/README.md) — incident postmortems
 - [runbooks/](runbooks/README.md) — operational runbooks
 - [security/](security/README.md) — threat models
+
+## Reviews (2026-12-09)
+
+- [FOUR-POINT-REVIEW-2026-12-09.md](../reviews/FOUR-POINT-REVIEW-2026-12-09.md) — professional four-lens review of everything implemented, with the top-10 gap register
+- [RAW-MATERIALS.md](../reviews/RAW-MATERIALS.md) — primary-source bibliography for every decision (incl. three corrections to existing artifacts)
+- [REGISTRY-REVET-2026-12-09.md](../reviews/REGISTRY-REVET-2026-12-09.md) — 53-day skills-registry delta re-vet (8 critical follow-ups)
+- [T-mod-001-simulation.md](../reports/T-mod-001-simulation.md) — sortition dry-run results (PASS)

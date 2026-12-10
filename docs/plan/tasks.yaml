@@ -668,7 +668,7 @@ tasks:
     pod: 0
     phase: P0
     priority_class: P1
-    status: ready
+    status: done
     depends_on: []
     spec_ref: reviews/README.md
     exit_criteria:
@@ -689,7 +689,7 @@ tasks:
     escalation: null
     notes: "the four-point framework becomes a standing per-task routine via the prompt amendment."
     created_at: "2026-12-09T00:00:00Z"
-    completed_at: null
+    completed_at: "2026-12-09T00:00:00Z"
     last_updated: "2026-12-09T00:00:00Z"
     created_by: Conductor
 

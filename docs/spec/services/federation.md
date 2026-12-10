@@ -9,7 +9,7 @@ human_signoff: null
 version: 0.2.0
 status: draft
 created_at: 2025-01-01T00:00:00Z
-updated_at: 2026-10-16T00:00:00Z
+updated_at: 2026-12-09T00:00:00Z
 supersedes: null
 superseded_by: null
 related: [docs.spec.protocol, docs.adr.0002, docs.adr.0009]

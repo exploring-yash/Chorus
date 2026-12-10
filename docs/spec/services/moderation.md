@@ -6,10 +6,10 @@ owner_agent: ModLead
 authoring_agents: [ModLead, JuryEng, TrustEng]
 reviewing_agents: [Verifier, LegalEng]
 human_signoff: null
-version: 0.2.0
+version: 0.3.0
 status: draft
 created_at: 2025-01-01T00:00:00Z
-updated_at: 2026-10-16T00:00:00Z
+updated_at: 2026-12-09T00:00:00Z
 supersedes: null
 superseded_by: null
 related: [docs.spec.intent, docs.adr.0001]
