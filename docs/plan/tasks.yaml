@@ -446,7 +446,7 @@ tasks:
     pod: 5
     phase: P0
     priority_class: P1
-    status: review
+    status: done
     depends_on: [T-skill-001]
     spec_ref: docs/spec/services/moderation.md
     exit_criteria:
@@ -465,9 +465,9 @@ tasks:
     block_reason: null
     blocked_by_task: null
     escalation: null
-    notes: "spec v0.2.0 merged; stays in review until T-mod-002 publishes the simulation report."
+    notes: "spec v0.2.0 merged; dry-run artifact published 2026-12-09 (reports/T-mod-001-simulation.md, PASS)."
     created_at: "2026-10-16T00:00:00Z"
-    completed_at: null
+    completed_at: "2026-12-09T00:00:00Z"
     last_updated: "2026-12-09T00:00:00Z"
     created_by: Conductor
 
@@ -854,7 +854,7 @@ tasks:
     pod: 5
     phase: P0
     priority_class: P1
-    status: ready
+    status: done
     depends_on: []
     spec_ref: docs/spec/services/moderation.md
     exit_criteria:
@@ -874,9 +874,9 @@ tasks:
     block_reason: null
     blocked_by_task: null
     escalation: null
-    notes: "honesty repair from the 2026-12-09 review."
+    notes: "honesty repair from the 2026-12-09 review. Result: PASS (chi 84.12 df 90, p 0.655; maxZ 2.98; capture 23.8% vs 32.7% control; post-guard 0; diversity 4.58 > 4.46)."
     created_at: "2026-12-09T00:00:00Z"
-    completed_at: null
+    completed_at: "2026-12-09T00:00:00Z"
     last_updated: "2026-12-09T00:00:00Z"
     created_by: Conductor
 

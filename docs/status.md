@@ -29,7 +29,7 @@ wired to the CI pipeline in P1.
 
 | Phase | done/total | active | blocked | queue head |
 | --- | --- | --- | --- | --- |
-| P0 | 14/27 | 2 | 1 | T-proto-007, T-repo-009, T-proto-002 |
+| P0 | 16/27 | 1 | 1 | T-proto-007, T-repo-009, T-proto-002 |
 | P1 | 0/3 | 0 | 0 | — |
 | P2 | 0/1 | 0 | 0 | — |
 | P4 | 0/2 | 0 | 0 | — |
@@ -37,11 +37,11 @@ wired to the CI pipeline in P1.
 | Metric | Value |
 | --- | --- |
 | total tasks | 33 |
-| done | 14 |
+| done | 16 |
 | blocked | 1 |
 | escalation rate | 0% |
 | tasks missing four_point.pro_gap | 0 |
-| queue length | 7 |
+| queue length | 6 |
 
 <!-- END plan-generated -->
 
