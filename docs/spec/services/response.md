@@ -20,7 +20,7 @@ citations:
     quote: "The responsible editor and publisher of a periodical printed work are obliged to publish the reply …"
   - url: https://www.bbc.co.uk/editorialguidelines/guidance/right-of-reply
     quote: "When our output makes allegations of wrongdoing, iniquity or incompetence or lays out a strong and damaging critique of an individual or institution the presumption is that those criticised should be given a 'right of reply'"
-  - url: https://www.spj.org/ethicscode.asp
+  - url: https://www.spj.org/wp-content/uploads/2024/08/spj-code-of-ethics.pdf
     quote: "Diligently seek subjects of news coverage to allow them to respond to criticism or allegations of wrongdoing."
   - url: https://rm.coe.int/as-cult-regulating-content-moderation-on-social-media-to-safeguard-fre/1680b2b162
     quote: "The real novelty, introduced by the Article 21 DSA, is the possibility for users to select a certified out-of-court dispute settlement body …"
@@ -289,7 +289,7 @@ venue, binding arbitration) are the proven shape of this problem.
   the presumption is that those criticised should be given a 'right of
   reply', that is, given a fair opportunity to respond to the allegations."
 - US journalistic standard: [SPJ Code of
-  Ethics](https://www.spj.org/ethicscode.asp) — "Diligently seek subjects of
+  Ethics](https://www.spj.org/wp-content/uploads/2024/08/spj-code-of-ethics.pdf) — "Diligently seek subjects of
   news coverage to allow them to respond to criticism or allegations of
   wrongdoing."
 - EU DSA art. 21, out-of-court dispute settlement (escalation-ladder

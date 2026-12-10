@@ -6,7 +6,7 @@ module.exports = {
     "type-enum": [
       2,
       "always",
-      ["feat", "fix", "docs", "spec", "refactor", "perf", "test", "build", "ci", "chore", "security", "revert"]
+      ["feat", "fix", "docs", "spec", "refactor", "perf", "test", "build", "ci", "chore", "security", "skills", "revert"]
     ],
     "scope-enum": [
       2,

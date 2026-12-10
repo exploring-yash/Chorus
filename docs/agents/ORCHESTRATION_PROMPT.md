@@ -286,7 +286,7 @@ Skills = reusable capability modules. Each skill has: `id`, `name`,
 2. Vet each candidate: license compatibility (prefer MIT/Apache-2.0/CC0; flag
    GPL/AGPL for legal), maturity (commits, issues, maintainers), security
    (CVEs), and fit to Chorus intent.
-3. Register approved skills in [`skills/registry.yaml`](../skills/registry.yaml).
+3. Register approved skills in [`skills/registry.yaml`](../../skills/registry.yaml).
 4. Push to relevant agents. Agents must use registered skills unless they
    escalate for an exception.
 

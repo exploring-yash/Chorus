@@ -5,8 +5,8 @@ is versioned independently from services (semver: `chorus-vX.Y.Z`).
 
 | Path | Contents |
 | --- | --- |
-| [`spec/`](spec/) | Protocol spec drafts (P1+) |
-| [`schemas/`](schemas/) | Machine-readable schemas for SignedObject and types |
+| `spec/` | Protocol spec drafts (P1+ — planned; spec text currently lives in [docs/spec/protocol.md](../docs/spec/protocol.md)) |
+| `schemas/` | Machine-readable schemas for SignedObject and types (P1+ — planned) |
 | [`test-vectors/`](test-vectors/README.md) | Canonical signed-object examples every implementation tests against |
 
 The protocol skeleton lives in [docs/spec/protocol.md](../docs/spec/protocol.md)

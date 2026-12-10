@@ -3,3 +3,14 @@ https://chorus.dev
 
 # Label URL 404s until `tools/gh-labels.sh` has been run against the repo
 https://github.com/exploring-yash/Chorus/labels/good%20first%20issue
+
+# Bot-blocked primary sources (HTTP 403/202/timeout to non-browser agents,
+# verified reachable for humans — deliberately ignored, not broken):
+https://www.npmjs.com/package/
+https://www.iso.org/
+https://www.legifrance.gouv.fr/
+https://eprint.iacr.org/
+https://dl.acm.org/
+https://eur-lex.europa.eu/
+https://www.cvedetails.com/
+https://www.landesrecht-hamburg.de/

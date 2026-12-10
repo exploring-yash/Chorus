@@ -3,7 +3,7 @@
 Last updated: 2026-10-16 · Phase: P0 · Source of truth: roster in
 [ORCHESTRATION_PROMPT.md](ORCHESTRATION_PROMPT.md) §3, tasks in
 [P0-TODO-LEDGER.md](P0-TODO-LEDGER.md), skills in
-[skills/registry.yaml](../skills/registry.yaml).
+[skills/registry.yaml](../../skills/registry.yaml).
 
 ## Verdict: skills ready (pending USER sign-off) — agents not yet instantiated
 

@@ -11,7 +11,7 @@ signature: generated-by-tools/update-plan.mjs
 # Chorus Master Plan
 
 Generated from `docs/plan/tasks.yaml` — the single source of truth for
-planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.md).
+planning. Phase exit criteria live in [docs/spec/roadmap.md](../spec/roadmap.md).
 
 ## 1. Phase gate status
 
@@ -26,10 +26,10 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 | Task | Status | ADRs |
 | --- | --- | --- |
-| T-amp-001 | ✅ done | [ADR-0008-policy-dsl.md](../../docs/adr/ADR-0008-policy-dsl.md) |
-| T-fed-001 | ✅ done | [ADR-0009-firehose-framing.md](../../docs/adr/ADR-0009-firehose-framing.md) |
-| T-proto-001 | ✅ done | [ADR-0007-canonicalization.md](../../docs/adr/ADR-0007-canonicalization.md) |
-| T-proto-006 | ✅ done | [ADR-0007-canonicalization.md](../../docs/adr/ADR-0007-canonicalization.md) |
+| T-amp-001 | ✅ done | [ADR-0008-policy-dsl.md](../docs/adr/ADR-0008-policy-dsl.md) |
+| T-fed-001 | ✅ done | [ADR-0009-firehose-framing.md](../docs/adr/ADR-0009-firehose-framing.md) |
+| T-proto-001 | ✅ done | [ADR-0007-canonicalization.md](../docs/adr/ADR-0007-canonicalization.md) |
+| T-proto-006 | ✅ done | [ADR-0007-canonicalization.md](../docs/adr/ADR-0007-canonicalization.md) |
 
 ## 3. Task register
 
@@ -39,7 +39,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **Librarian** (pod 0) · phase P0 · class P0 · status ✅ **done** · 🔥 HOT
 - depends_on: T-skill-001 (done) · blocks 2 unfinished task(s)
-- spec: [skills/registry.yaml](../../skills/registry.yaml) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-12-09T00:00:00Z
+- spec: [skills/registry.yaml](../skills/registry.yaml) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-12-09T00:00:00Z
 - exit criteria:
   - all re-vet findings applied with citations dated 2026-12-09
   - WebTorrent flipped verified -> re-vet with mitigation notes
@@ -55,7 +55,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **USER** (pod 0) · phase P0 · class P0 · status 🔵 **in_progress** · 🔥 HOT
 - depends_on: none · blocks 1 unfinished task(s)
-- spec: [docs/ops/repo-setup-checklist.md](../../docs/ops/repo-setup-checklist.md) · created 2026-10-16T00:00:00Z · updated 2026-10-16T00:00:00Z
+- spec: [docs/ops/repo-setup-checklist.md](../docs/ops/repo-setup-checklist.md) · created 2026-10-16T00:00:00Z · updated 2026-10-16T00:00:00Z
 - exit criteria:
   - ruleset shows Active, no 'will not be applied' warning
   - ci jobs marked required after first green run
@@ -70,7 +70,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **ProtoLead** (pod 1) · phase P0 · class P0 · status ✅ **done** · 🔥 HOT
 - depends_on: T-proto-001 (done) · blocks 1 unfinished task(s)
-- spec: [docs/spec/protocol.md](../../docs/spec/protocol.md) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-12-09T00:00:00Z
+- spec: [docs/spec/protocol.md](../docs/spec/protocol.md) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-12-09T00:00:00Z
 - exit criteria:
   - protocol.md §2 signs JCS({type, author, prev, timestamp, content})
   - ADR-0007 open item 1 closed
@@ -85,7 +85,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **Conductor** (pod 0) · phase P0 · class P0 · status ✅ **done** · 🔥 HOT
 - depends_on: T-repo-002 (done) · blocks 0 unfinished task(s)
-- spec: [.github/workflows/ci.yml](../../.github/workflows/ci.yml) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-12-09T00:00:00Z
+- spec: [.github/workflows/ci.yml](../.github/workflows/ci.yml) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-12-09T00:00:00Z
 - exit criteria:
   - commitlint loads and accepts dependabot + project message styles
   - all actions pinned to full commit SHAs
@@ -101,7 +101,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **Conductor** (pod 0) · phase P0 · class P0 · status ✅ **done** · 🔥 HOT
 - depends_on: T-repo-005 (done) · blocks 0 unfinished task(s)
-- spec: [docs/plan/tasks.yaml](../../docs/plan/tasks.yaml) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-12-09T00:00:00Z
+- spec: [docs/plan/tasks.yaml](../docs/plan/tasks.yaml) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-12-09T00:00:00Z
 - exit criteria:
   - node tools/update-plan.mjs --check passes
   - MASTER-PLAN.md and PRIORITY-TODO.md render deterministically
@@ -117,7 +117,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **RecipLead** (pod 4) · phase P0 · class P0 · status ✅ **done**
 - depends_on: T-skill-001 (done) · blocks 2 unfinished task(s)
-- spec: [docs/spec/services/response.md](../../docs/spec/services/response.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-10-16T00:00:00Z
+- spec: [docs/spec/services/response.md](../docs/spec/services/response.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-10-16T00:00:00Z
 - exit criteria:
   - eligibility rules specified with edge cases
   - abuse-resistant (no claim-spam)
@@ -132,7 +132,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **ProtoLead** (pod 1) · phase P0 · class P0 · status ✅ **done**
 - depends_on: T-skill-001 (done) · blocks 1 unfinished task(s)
-- spec: [docs/adr/ADR-0007-canonicalization.md](../../docs/adr/ADR-0007-canonicalization.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-10-16T00:00:00Z
+- spec: [docs/adr/ADR-0007-canonicalization.md](../docs/adr/ADR-0007-canonicalization.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-10-16T00:00:00Z
 - exit criteria:
   - ADR written with citations
   - TS library versions verified against npm registry
@@ -147,7 +147,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **Conductor** (pod 0) · phase P0 · class P0 · status ✅ **done**
 - depends_on: none · blocks 0 unfinished task(s)
-- spec: [docs/adr/ADR-0001-speech-hosting-amplification-separation.md](../../docs/adr/ADR-0001-speech-hosting-amplification-separation.md) · created 2026-10-16T00:00:00Z · updated 2026-10-16T00:00:00Z · completed 2026-10-16T00:00:00Z
+- spec: [docs/adr/ADR-0001-speech-hosting-amplification-separation.md](../docs/adr/ADR-0001-speech-hosting-amplification-separation.md) · created 2026-10-16T00:00:00Z · updated 2026-10-16T00:00:00Z · completed 2026-10-16T00:00:00Z
 - exit criteria:
   - CI gates pass on main
   - Verifier sign-off
@@ -162,7 +162,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **Conductor** (pod 0) · phase P0 · class P0 · status ✅ **done**
 - depends_on: T-repo-001 (done) · blocks 0 unfinished task(s)
-- spec: [docs/ops/repo-setup-checklist.md](../../docs/ops/repo-setup-checklist.md) · created 2026-10-16T00:00:00Z · updated 2026-10-16T00:00:00Z · completed 2026-10-16T00:00:00Z
+- spec: [docs/ops/repo-setup-checklist.md](../docs/ops/repo-setup-checklist.md) · created 2026-10-16T00:00:00Z · updated 2026-10-16T00:00:00Z · completed 2026-10-16T00:00:00Z
 - exit criteria:
   - no chorus-dev references remain
   - CI links resolve
@@ -177,7 +177,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **Librarian** (pod 0) · phase P0 · class P0 · status ✅ **done**
 - depends_on: T-repo-001 (done) · blocks 0 unfinished task(s)
-- spec: [skills/registry.yaml](../../skills/registry.yaml) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-10-16T00:00:00Z
+- spec: [skills/registry.yaml](../skills/registry.yaml) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-10-16T00:00:00Z
 - exit criteria:
   - every entry verified or reference-only with reasons
   - USER sign-off (kickoff Q2)
@@ -192,7 +192,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **ProtoLead** (pod 1) · phase P0 · class P0 · status 🟢 **ready**
 - depends_on: T-proto-003 (done) · blocks 0 unfinished task(s)
-- spec: [docs/spec/services/identity.md](../../docs/spec/services/identity.md) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z
+- spec: [docs/spec/services/identity.md](../docs/spec/services/identity.md) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z
 - exit criteria:
   - identity.md Q1 + protocol.md §6.3 resolved as one policy
   - tm-identity open item 2 closed
@@ -207,7 +207,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **FedLead** (pod 2) · phase P0 · class P1 · status ✅ **done**
 - depends_on: T-skill-001 (done) · blocks 2 unfinished task(s)
-- spec: [docs/adr/ADR-0009-firehose-framing.md](../../docs/adr/ADR-0009-firehose-framing.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-10-16T00:00:00Z
+- spec: [docs/adr/ADR-0009-firehose-framing.md](../docs/adr/ADR-0009-firehose-framing.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-10-16T00:00:00Z
 - exit criteria:
   - each open question gets an ADR or a tracked decision
 - four_point:
@@ -221,7 +221,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **SecEng** (pod 7) · phase P0 · class P1 · status ✅ **done**
 - depends_on: T-skill-001 (done) · blocks 1 unfinished task(s)
-- spec: [docs/security/tm-identity.md](../../docs/security/tm-identity.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-10-16T00:00:00Z
+- spec: [docs/security/tm-identity.md](../docs/security/tm-identity.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-10-16T00:00:00Z
 - exit criteria:
   - STRIDE complete
   - findings map to SECURITY.md severities
@@ -236,7 +236,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **VideoLead** (pod 3) · phase P0 · class P1 · status ✅ **done**
 - depends_on: T-skill-001 (done) · blocks 1 unfinished task(s)
-- spec: [docs/costs.md](../../docs/costs.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-10-16T00:00:00Z
+- spec: [docs/costs.md](../docs/costs.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-10-16T00:00:00Z
 - exit criteria:
   - cost-per-video-minute model reviewed by SREEng + DataEng
 - four_point:
@@ -250,7 +250,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **AmpEng** (pod 4) · phase P0 · class P1 · status ✅ **done**
 - depends_on: T-skill-001 (done) · blocks 0 unfinished task(s)
-- spec: [docs/adr/ADR-0008-policy-dsl.md](../../docs/adr/ADR-0008-policy-dsl.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-10-16T00:00:00Z
+- spec: [docs/adr/ADR-0008-policy-dsl.md](../docs/adr/ADR-0008-policy-dsl.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-10-16T00:00:00Z
 - exit criteria:
   - DSL can express all three tiers + obligations + expiry
 - four_point:
@@ -264,7 +264,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **JuryEng** (pod 5) · phase P0 · class P1 · status ✅ **done**
 - depends_on: T-skill-001 (done) · blocks 0 unfinished task(s)
-- spec: [docs/spec/services/moderation.md](../../docs/spec/services/moderation.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-12-09T00:00:00Z
+- spec: [docs/spec/services/moderation.md](../docs/spec/services/moderation.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-12-09T00:00:00Z
 - exit criteria:
   - simulation shows cross-community weighting works
   - verdict format signed and public
@@ -279,7 +279,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **Conductor** (pod 0) · phase P0 · class P1 · status ✅ **done**
 - depends_on: T-repo-006 (done) · blocks 0 unfinished task(s)
-- spec: [docs/INDEX.md](../../docs/INDEX.md) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-12-09T00:00:00Z
+- spec: [docs/INDEX.md](../docs/INDEX.md) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-12-09T00:00:00Z
 - exit criteria:
   - docs-freshness gate passes (no placeholder dates, no stale updated_at)
   - ADR-0007/0008/0009 accepted with findings folded
@@ -295,7 +295,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **Conductor** (pod 0) · phase P0 · class P1 · status ✅ **done**
 - depends_on: none · blocks 0 unfinished task(s)
-- spec: [reviews/README.md](../../reviews/README.md) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-12-09T00:00:00Z
+- spec: [reviews/README.md](../reviews/README.md) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-12-09T00:00:00Z
 - exit criteria:
   - review, bibliography, and re-vet reports committed under reviews/
   - linked from docs/INDEX.md
@@ -310,7 +310,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **ProtoLead** (pod 1) · phase P0 · class P1 · status 🟢 **ready**
 - depends_on: T-proto-001 (done) · blocks 0 unfinished task(s)
-- spec: [docs/spec/protocol.md](../../docs/spec/protocol.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z
+- spec: [docs/spec/protocol.md](../docs/spec/protocol.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z
 - exit criteria:
   - vector verifies in >=2 independent implementations
   - negative cases fail as expected
@@ -325,7 +325,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **ProtoLead** (pod 1) · phase P0 · class P1 · status 🟢 **ready**
 - depends_on: T-recip-001 (done) · blocks 0 unfinished task(s)
-- spec: [docs/spec/protocol.md](../../docs/spec/protocol.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z
+- spec: [docs/spec/protocol.md](../docs/spec/protocol.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z
 - exit criteria:
   - object schemas specified with verification rules
   - consistent with ADR-0007 JCS canonicalization
@@ -340,7 +340,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **JuryEng** (pod 5) · phase P0 · class P1 · status ✅ **done**
 - depends_on: none · blocks 0 unfinished task(s)
-- spec: [docs/spec/services/moderation.md](../../docs/spec/services/moderation.md) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-12-09T00:00:00Z
+- spec: [docs/spec/services/moderation.md](../docs/spec/services/moderation.md) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z · completed 2026-12-09T00:00:00Z
 - exit criteria:
   - criteria fixed: Holm-corrected seed aggregation, z-score bound
   - 110k draws executed with published report in reports/
@@ -356,7 +356,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **Librarian** (pod 0) · phase P0 · class P1 · status 🟢 **ready**
 - depends_on: T-repo-007 (done) · blocks 0 unfinished task(s)
-- spec: [skills/registry.yaml](../../skills/registry.yaml) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z
+- spec: [skills/registry.yaml](../skills/registry.yaml) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z
 - exit criteria:
   - each new skill vetted (license, maturity, CVEs) with citations
 - four_point:
@@ -369,7 +369,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **USER** (pod 0) · phase P0 · class P1 · status 🔴 **blocked**
 - depends_on: T-repo-003 (in_progress) · blocks 0 unfinished task(s)
-- spec: [docs/ops/repo-setup-checklist.md](../../docs/ops/repo-setup-checklist.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z
+- spec: [docs/ops/repo-setup-checklist.md](../docs/ops/repo-setup-checklist.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z
 - exit criteria:
   - labels exist
   - 5 issues posted with good first issue label
@@ -385,7 +385,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **LegalEng** (pod 7) · phase P0 · class P1 · status ⚪ **backlog**
 - depends_on: none · blocks 0 unfinished task(s)
-- spec: [docs/adr/ADR-0005-project-naming-chorus.md](../../docs/adr/ADR-0005-project-naming-chorus.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z
+- spec: [docs/adr/ADR-0005-project-naming-chorus.md](../docs/adr/ADR-0005-project-naming-chorus.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z
 - exit criteria:
   - trademark outcome recorded in ADR-0005
 - four_point:
@@ -399,7 +399,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **UXRes** (pod 6) · phase P0 · class P1 · status ⚪ **backlog**
 - depends_on: none · blocks 0 unfinished task(s)
-- spec: [docs/spec/services/client.md](../../docs/spec/services/client.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z
+- spec: [docs/spec/services/client.md](../docs/spec/services/client.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z
 - exit criteria:
   - wallet flow tested with 5 non-technical users
 - four_point:
@@ -412,7 +412,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **ProtoLead** (pod 1) · phase P0 · class P2 · status 🟢 **ready**
 - depends_on: T-fed-001 (done) · blocks 0 unfinished task(s)
-- spec: [docs/spec/protocol.md](../../docs/spec/protocol.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z
+- spec: [docs/spec/protocol.md](../docs/spec/protocol.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z
 - exit criteria:
   - RelayStats schema signed off by FedLead
 - four_point:
@@ -425,7 +425,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **Librarian** (pod 0) · phase P0 · class P2 · status ⚪ **backlog**
 - depends_on: T-repo-007 (done) · blocks 0 unfinished task(s)
-- spec: [skills/registry.yaml](../../skills/registry.yaml) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z
+- spec: [skills/registry.yaml](../skills/registry.yaml) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z
 - exit criteria:
   - v9.0.0 disclosed fixes reviewed and pin/caveats updated
 - four_point:
@@ -441,7 +441,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **IdentityEng** (pod 1) · phase P1 · class P0 · status ⚪ **backlog**
 - depends_on: T-proto-006 (done) · blocks 0 unfinished task(s)
-- spec: [docs/security/tm-identity.md](../../docs/security/tm-identity.md) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z
+- spec: [docs/security/tm-identity.md](../docs/security/tm-identity.md) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z
 - exit criteria:
   - delegation field added to protocol.md §2 with scope/expiry/revocation semantics
 - four_point:
@@ -454,7 +454,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **SecEng** (pod 7) · phase P1 · class P0 · status ⚪ **backlog**
 - depends_on: none · blocks 0 unfinished task(s)
-- spec: [docs/security/tm-identity.md](../../docs/security/tm-identity.md) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z
+- spec: [docs/security/tm-identity.md](../docs/security/tm-identity.md) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z
 - exit criteria:
   - audit scheduled or funded decision recorded
   - differential tests vs RFC 8032 vectors in CI
@@ -468,7 +468,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **IdentityEng** (pod 1) · phase P1 · class P1 · status ⚪ **backlog**
 - depends_on: T-recip-001 (done) · blocks 0 unfinished task(s)
-- spec: [docs/spec/services/identity.md](../../docs/spec/services/identity.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z
+- spec: [docs/spec/services/identity.md](../docs/spec/services/identity.md) · created 2026-10-16T00:00:00Z · updated 2026-12-09T00:00:00Z
 - exit criteria:
   - attestation flow specified incl. Option A interim (WebFinger/instance verification)
 - four_point:
@@ -483,7 +483,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **VideoLead** (pod 3) · phase P2 · class P1 · status ⚪ **backlog**
 - depends_on: T-video-001 (done) · blocks 0 unfinished task(s)
-- spec: [docs/costs.md](../../docs/costs.md) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z
+- spec: [docs/costs.md](../docs/costs.md) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z
 - exit criteria:
   - S3 request-fee and origin-fill lines added
   - re-pricing cadence recorded as a recurring task
@@ -499,7 +499,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **IdentityEng** (pod 1) · phase P4 · class P1 · status ⚪ **backlog**
 - depends_on: none · blocks 0 unfinished task(s)
-- spec: [docs/security/tm-identity.md](../../docs/security/tm-identity.md) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z
+- spec: [docs/security/tm-identity.md](../docs/security/tm-identity.md) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z
 - exit criteria:
   - two-way cross-space binding + freeze/tombstone procedure specified
 - four_point:
@@ -512,7 +512,7 @@ planning. Phase exit criteria live in [docs/spec/roadmap.md](../../spec/roadmap.
 
 - owner: **FedLead** (pod 2) · phase P4 · class P1 · status ⚪ **backlog**
 - depends_on: T-fed-001 (done) · blocks 0 unfinished task(s)
-- spec: [docs/spec/services/federation.md](../../docs/spec/services/federation.md) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z
+- spec: [docs/spec/services/federation.md](../docs/spec/services/federation.md) · created 2026-12-09T00:00:00Z · updated 2026-12-09T00:00:00Z
 - exit criteria:
   - peering semantics specified, or deferral recorded with the assumption explicit
 - four_point:

@@ -41,7 +41,7 @@ signature: unsigned (pending key setup)
 
 Methodology: **STRIDE** per component (Spoofing, Tampering, Repudiation,
 Information disclosure, Denial of service, Elevation of privilege). Findings
-map to the [SECURITY.md](../../../SECURITY.md) severity table:
+map to the [SECURITY.md](../../SECURITY.md) severity table:
 
 | Severity | SECURITY.md definition |
 | --- | --- |
