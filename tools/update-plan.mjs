@@ -446,7 +446,7 @@ function renderMasterPlan(d, sourceSha) {
   L.push('# Chorus Master Plan');
   L.push('');
   L.push('Generated from `docs/plan/tasks.yaml` — the single source of truth for');
-  L.push('planning. Phase exit criteria live in [docs/spec/roadmap.md](../spec/roadmap.md).');
+  L.push('planning. Phase exit criteria live in [docs/spec/roadmap.md](../../docs/spec/roadmap.md).');
   L.push('');
 
   // 1. phase gate status
@@ -479,7 +479,7 @@ function renderMasterPlan(d, sourceSha) {
     L.push('| Task | Status | ADRs |');
     L.push('| --- | --- | --- |');
     for (const r of withAdr) {
-      const adrs = r.t.adr_ref.map((a) => `[${a.split('/').pop()}](../${a})`).join(', ');
+      const adrs = r.t.adr_ref.map((a) => `[${a.split('/').pop()}](../../${a})`).join(', ');
       L.push(`| ${r.t.id} | ${STATUS_ICON[r.t.status] || ''} ${r.t.status} | ${adrs} |`);
     }
   }
@@ -504,7 +504,7 @@ function renderMasterPlan(d, sourceSha) {
       return `${id} (${u ? u.status : '?'})`;
     });
     L.push(`- depends_on: ${deps.length ? deps.join(', ') : 'none'} · blocks ${r.blocks} unfinished task(s)`);
-    L.push(`- spec: [${r.t.spec_ref}](../${r.t.spec_ref}) · created ${r.t.created_at} · updated ${r.t.last_updated}${r.t.completed_at ? ` · completed ${r.t.completed_at}` : ''}`);
+    L.push(`- spec: [${r.t.spec_ref}](../../${r.t.spec_ref}) · created ${r.t.created_at} · updated ${r.t.last_updated}${r.t.completed_at ? ` · completed ${r.t.completed_at}` : ''}`);
     if ((r.t.exit_criteria || []).length) {
       L.push('- exit criteria:');
       for (const e of r.t.exit_criteria) L.push(`  - ${esc(e)}`);
@@ -662,7 +662,7 @@ function renderPriorityTodo(d, sourceSha, nextN) {
   L.push('## Review (awaiting Verifier)');
   L.push('');
   if (!d.reviewRows.length) L.push('*None.*');
-  for (const r of d.reviewRows) L.push(`- ${r.t.id} — ${esc(r.t.title)} → [reviews/${r.t.id}.md](../reviews/${r.t.id}.md)`);
+  for (const r of d.reviewRows) L.push(`- ${r.t.id} — ${esc(r.t.title)} → [reviews/${r.t.id}.md](../../reviews/${r.t.id}.md)`);
   L.push('');
 
   L.push('## Escalated');

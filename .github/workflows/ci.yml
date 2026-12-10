@@ -17,10 +17,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
-      - uses: wagoid/commitlint-github-action@f133a0d95090ef2609192b4a21f54e20af819ea9 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          configFile: commitlint.config.js
-          helpURL: https://github.com/exploring-yash/Chorus/blob/main/CONTRIBUTING.md#commit-messages
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Lint commit messages (event range)
+        run: |
+          if git cat-file -e "${GITHUB_EVENT_BEFORE}^{commit}" 2>/dev/null; then
+            npx commitlint --config commitlint.config.js --from="$GITHUB_EVENT_BEFORE" --to="$GITHUB_EVENT_AFTER"
+          else
+            echo "no prior commit in this repo (first push) — skipping"
+          fi
 
   markdownlint:
     name: markdown lint

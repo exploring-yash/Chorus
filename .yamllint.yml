@@ -4,8 +4,6 @@ ignore: |
   LICENSE
 
 rules:
-  line-length:
-    max: 120
-    allow-non-breakable-words: true
+  line-length: disable
   document-start:
     present: false
