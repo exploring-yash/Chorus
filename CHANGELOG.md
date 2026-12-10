@@ -44,6 +44,14 @@ protocol and services, and calendar versioning (`YYYY.MM`) for clients.
 
 - Nothing to report yet. See [SECURITY.md](SECURITY.md) for how to report.
 
+### Fixed (P0 — CI repair, 2026-12-09)
+
+- `hashFiles()` at job level had silently broken the workflow since 2026-10-16 (zero jobs on every push); moved to step level and added an actionlint job.
+- commitlint: config was invalid JS; scope/type enums widened; the wagoid docker action replaced with our own commitlint over the event range.
+- yamllint: `extends: default` removed (dropped upstream); line-length disabled for prose YAML.
+- Five broken relative links fixed; SPJ citation URL corrected; bot-blocked primary sources documented in `.lycheeignore`.
+- All 15 CI jobs green on remote main.
+
 ## [0.1.0] — unreleased placeholder
 
 No tagged release yet. The first tag ships with P1.
