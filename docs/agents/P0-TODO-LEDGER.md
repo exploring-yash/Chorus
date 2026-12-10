@@ -1,8 +1,13 @@
-# Chorus P0 Todo Ledger — seed
+# Chorus P0 Todo Ledger — HISTORICAL SEED (2026-10-16)
+
+> **Superseded by [`docs/plan/tasks.yaml`](../plan/tasks.yaml).** This file is
+> frozen as the historical seed of the planning system. The master plan and
+> priority queue are generated from `docs/plan/tasks.yaml` by
+> `tools/update-plan.mjs` — do not edit the statuses here; they no longer
+> mean anything to the build.
 
 Seeded by Conductor at repo bootstrap; updated after the Librarian sweep
-(2026-10-16). Refine, assign owners, and mark tasks `ready` at kickoff
-(orchestration prompt §12). Schema per orchestration prompt §7; statuses:
+(2026-10-16). Schema per orchestration prompt §7 (historical); statuses:
 backlog | ready | in_progress | blocked | review | done | escalated.
 
 ```yaml

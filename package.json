@@ -10,7 +10,9 @@
   "scripts": {
     "docs:lint": "markdownlint-cli2 \"**/*.md\" \"#node_modules\"",
     "lint:commits": "commitlint --from=origin/main --to=HEAD",
-    "check": "bash tools/check-docs-frontmatter.sh && bash tools/check-license-headers.sh"
+    "plan:update": "node tools/update-plan.mjs",
+    "plan:check": "node tools/update-plan.mjs --check",
+    "check": "bash tools/check-docs-frontmatter.sh && bash tools/check-license-headers.sh && bash tools/check-docs-freshness.sh && bash tools/check-discoverability.sh && bash tools/check-citations.sh && npm run plan:check"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",

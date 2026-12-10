@@ -9,6 +9,11 @@ an afterthought.
 | File | Contents |
 | --- | --- |
 | [ORCHESTRATION_PROMPT.md](ORCHESTRATION_PROMPT.md) | The complete starter prompt: agent roster, communication graph, routines, skill acquisition, todo ledger, tools, verification, escalation, docs rules, and git practices |
+| [READINESS.md](READINESS.md) | Agent readiness board — who the agents are and whether they're ready |
+| [P0-TODO-LEDGER.md](P0-TODO-LEDGER.md) | Historical seed ledger (2026-10-16) — superseded by `../plan/tasks.yaml` |
+| [todos/](todos/README.md) | Per-agent todo lists — **generated** by `tools/update-plan.mjs`; do not hand-edit |
+| [../plan/MASTER-PLAN.md](../plan/MASTER-PLAN.md) | Generated master plan (phase gates, decision ledger, task register, graph, burndown) |
+| [../plan/PRIORITY-TODO.md](../plan/PRIORITY-TODO.md) | Generated priority pull queue |
 | `handoffs/` (see [../handoffs/](../handoffs/README.md)) | Agent-to-agent handoff notes — every completed task leaves one |
 
 ## How agents work (the short version)

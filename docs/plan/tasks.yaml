@@ -1,0 +1,1216 @@
+# docs/plan/tasks.yaml — single source of truth for the Chorus plan.
+# Edit ONLY this file, then run: node tools/update-plan.mjs
+# The generator renders MASTER-PLAN.md, PRIORITY-TODO.md, per-agent todos,
+# and the docs/status.md marked region. CI (`plan-up-to-date`) fails on drift.
+schema: 1
+
+meta:
+  project: Chorus
+  plan_owner: Conductor
+  updated_at: "2026-12-09T00:00:00Z"
+
+agents:
+  - name: Conductor
+    pod: 0
+    role: Orchestrator
+    wip: 2
+    todo_file: docs/agents/todos/conductor.md
+  - name: Scribe
+    pod: 0
+    role: Documentation authority
+    wip: 2
+    todo_file: docs/agents/todos/scribe.md
+  - name: Librarian
+    pod: 0
+    role: Skill researcher and registry authority
+    wip: 2
+    todo_file: docs/agents/todos/librarian.md
+  - name: Verifier
+    pod: 0
+    role: Independent QA
+    wip: 2
+    todo_file: docs/agents/todos/verifier.md
+  - name: ProtoLead
+    pod: 1
+    role: Protocol architect
+    wip: 2
+    todo_file: docs/agents/todos/proto-lead.md
+  - name: IdentityEng
+    pod: 1
+    role: Identity engineer
+    wip: 2
+    todo_file: docs/agents/todos/identity-eng.md
+  - name: KeyTransEng
+    pod: 1
+    role: Key transparency engineer
+    wip: 2
+    todo_file: docs/agents/todos/keytrans-eng.md
+  - name: FedLead
+    pod: 2
+    role: Federation architect
+    wip: 2
+    todo_file: docs/agents/todos/fed-lead.md
+  - name: PDSEng
+    pod: 2
+    role: PDS engineer
+    wip: 2
+    todo_file: docs/agents/todos/pds-eng.md
+  - name: RelayEng
+    pod: 2
+    role: Relay engineer
+    wip: 2
+    todo_file: docs/agents/todos/relay-eng.md
+  - name: AppViewEng
+    pod: 2
+    role: AppView engineer
+    wip: 2
+    todo_file: docs/agents/todos/appview-eng.md
+  - name: GraphEng
+    pod: 2
+    role: Social graph engineer
+    wip: 2
+    todo_file: docs/agents/todos/graph-eng.md
+  - name: VideoLead
+    pod: 3
+    role: Video pipeline architect
+    wip: 2
+    todo_file: docs/agents/todos/video-lead.md
+  - name: TranscodeEng
+    pod: 3
+    role: Transcode engineer
+    wip: 2
+    todo_file: docs/agents/todos/transcode-eng.md
+  - name: CASEng
+    pod: 3
+    role: Storage engineer
+    wip: 2
+    todo_file: docs/agents/todos/cas-eng.md
+  - name: DeliveryEng
+    pod: 3
+    role: Delivery engineer
+    wip: 2
+    todo_file: docs/agents/todos/delivery-eng.md
+  - name: P2PEng
+    pod: 3
+    role: P2P engineer
+    wip: 2
+    todo_file: docs/agents/todos/p2p-eng.md
+  - name: RecipLead
+    pod: 4
+    role: Reciprocity architect
+    wip: 2
+    todo_file: docs/agents/todos/recip-lead.md
+  - name: ResponseEng
+    pod: 4
+    role: Response service engineer
+    wip: 2
+    todo_file: docs/agents/todos/response-eng.md
+  - name: AmpEng
+    pod: 4
+    role: Amplification engineer
+    wip: 2
+    todo_file: docs/agents/todos/amp-eng.md
+  - name: RecommenderEng
+    pod: 4
+    role: Recommender engineer
+    wip: 2
+    todo_file: docs/agents/todos/recommender-eng.md
+  - name: ModLead
+    pod: 5
+    role: Moderation architect
+    wip: 2
+    todo_file: docs/agents/todos/mod-lead.md
+  - name: JuryEng
+    pod: 5
+    role: Jury engineer
+    wip: 2
+    todo_file: docs/agents/todos/jury-eng.md
+  - name: TrustEng
+    pod: 5
+    role: Trust and safety engineer
+    wip: 2
+    todo_file: docs/agents/todos/trust-eng.md
+  - name: ClientLead
+    pod: 6
+    role: Client architect
+    wip: 2
+    todo_file: docs/agents/todos/client-lead.md
+  - name: WebEng
+    pod: 6
+    role: Web client engineer
+    wip: 2
+    todo_file: docs/agents/todos/web-eng.md
+  - name: MobileEng
+    pod: 6
+    role: Mobile client engineer
+    wip: 2
+    todo_file: docs/agents/todos/mobile-eng.md
+  - name: StudioEng
+    pod: 6
+    role: Studio engineer
+    wip: 2
+    todo_file: docs/agents/todos/studio-eng.md
+  - name: UXRes
+    pod: 6
+    role: UX researcher
+    wip: 2
+    todo_file: docs/agents/todos/uxres.md
+  - name: SecEng
+    pod: 7
+    role: Security engineer
+    wip: 2
+    todo_file: docs/agents/todos/sec-eng.md
+  - name: SREEng
+    pod: 7
+    role: SRE/infra engineer
+    wip: 2
+    todo_file: docs/agents/todos/sre-eng.md
+  - name: LegalEng
+    pod: 7
+    role: Compliance/legal
+    wip: 2
+    todo_file: docs/agents/todos/legal-eng.md
+  - name: DataEng
+    pod: 7
+    role: Data engineer
+    wip: 2
+    todo_file: docs/agents/todos/data-eng.md
+  - name: USER
+    pod: 0
+    role: Human maintainer
+    wip: 0
+    todo_file: null
+
+settings:
+  wip_per_agent: 2
+  wip_per_pod: null
+  next_n: 10
+  require_four_point: false
+  hot_allowed: true
+  unplanned_triage_days: 7
+
+tasks:
+  # ── done ────────────────────────────────────────────────────────────────
+  - id: T-repo-001
+    title: "Bootstrap repository scaffold (licenses, governance, CI, ADRs)"
+    owner: Conductor
+    pod: 0
+    phase: P0
+    priority_class: P0
+    status: done
+    depends_on: []
+    spec_ref: docs/adr/ADR-0001-speech-hosting-amplification-separation.md
+    exit_criteria:
+      - "CI gates pass on main"
+      - "Verifier sign-off"
+    four_point:
+      pro_gap: "Branch protection promised but not yet real (ruleset targets nothing) — fixed in T-repo-003."
+      raw_material: "Apache-2.0 text, Contributor Covenant 2.1, DCO 1.1, W3C/atproto specs."
+      method_improvement: "Generated planning docs now replace hand-maintained lists."
+      verifier: "CI + OpenSSF Scorecard"
+    skills_required: []
+    tools_required: [write_file, git_ops]
+    artifacts: [README.md, CONTRIBUTING.md, GOVERNANCE.md, docs/adr/ADR-0001..0006]
+    rank: 1
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: "commit 48f265b"
+    created_at: "2026-10-16T00:00:00Z"
+    completed_at: "2026-10-16T00:00:00Z"
+    last_updated: "2026-10-16T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-repo-002
+    title: "Point all references at the live repo and fill bootstrap maintainer"
+    owner: Conductor
+    pod: 0
+    phase: P0
+    priority_class: P0
+    status: done
+    depends_on: [T-repo-001]
+    spec_ref: docs/ops/repo-setup-checklist.md
+    exit_criteria:
+      - "no chorus-dev references remain"
+      - "CI links resolve"
+    four_point:
+      pro_gap: "None — mechanical."
+      raw_material: "GitHub repo URL and handle."
+      method_improvement: "grep-based sweep was sufficient."
+      verifier: "lychee link check"
+    skills_required: []
+    tools_required: [git_ops]
+    artifacts: [CODEOWNERS, MAINTAINERS.md]
+    rank: 2
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: "commit 032a919"
+    created_at: "2026-10-16T00:00:00Z"
+    completed_at: "2026-10-16T00:00:00Z"
+    last_updated: "2026-10-16T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-skill-001
+    title: "Vet skills/registry.yaml entries (license, maturity, CVEs)"
+    owner: Librarian
+    pod: 0
+    phase: P0
+    priority_class: P0
+    status: done
+    depends_on: [T-repo-001]
+    spec_ref: skills/registry.yaml
+    exit_criteria:
+      - "every entry verified or reference-only with reasons"
+      - "USER sign-off (kickoff Q2)"
+    four_point:
+      pro_gap: "Registry needs schema validation, review dates, and scheduled re-vetting — tracked as T-repo-007."
+      raw_material: "NVD, OSV, GitHub advisories, upstream LICENSE files."
+      method_improvement: "Four parallel research agents + parent-side citation spot-checks."
+      verifier: "OSV-backed staleness job + second reviewer"
+    skills_required: []
+    tools_required: [search_web, fetch_url]
+    artifacts: [skills/registry.yaml]
+    rank: 3
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: "sweep 2026-10-16; USER approved 2026-10-16; delta re-vet 2026-12-09 in T-repo-007."
+    created_at: "2026-10-16T00:00:00Z"
+    completed_at: "2026-10-16T00:00:00Z"
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-proto-001
+    title: "Decide SignedObject canonicalization (JCS vs CBOR) and write the ADR"
+    owner: ProtoLead
+    pod: 1
+    phase: P0
+    priority_class: P0
+    status: done
+    depends_on: [T-skill-001]
+    spec_ref: docs/adr/ADR-0007-canonicalization.md
+    adr_ref: [docs/adr/ADR-0007-canonicalization.md]
+    exit_criteria:
+      - "ADR written with citations"
+      - "TS library versions verified against npm registry"
+    four_point:
+      pro_gap: "open item 1 left the signed envelope unsigned `type` — fixed by T-proto-006 before any test vectors."
+      raw_material: "RFC 8785 (+errata EID 7920), RFC 7493, canonicalize test suite, eddsa-jcs-2022."
+      method_improvement: "Integers-only narrowing closes the hardest JCS portability gap."
+      verifier: "cross-implementation conformance vs RFC 8785 vectors"
+    skills_required: [skill.did.w3c, skill.crypto.ed25519]
+    tools_required: [search_web, run_code]
+    artifacts: [docs/adr/ADR-0007-canonicalization.md]
+    rank: 4
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: "JCS chosen; Node floor 20 -> 22."
+    created_at: "2026-10-16T00:00:00Z"
+    completed_at: "2026-10-16T00:00:00Z"
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-proto-003
+    title: "Threat model: identity (key compromise, rotation race, notary collusion)"
+    owner: SecEng
+    pod: 7
+    phase: P0
+    priority_class: P1
+    status: done
+    depends_on: [T-skill-001]
+    spec_ref: docs/security/tm-identity.md
+    exit_criteria:
+      - "STRIDE complete"
+      - "findings map to SECURITY.md severities"
+    four_point:
+      pro_gap: "T-12 delegation schema, T-15 migration binding, T-18 audit are unscheduled — added as T-identity-002/003 and T-sec-001."
+      raw_material: "did:plc spec (raw), Mastodon CVE-2024-23832 advisory, CONIKS paper, archived google/keytransparency."
+      method_improvement: "Build the KT layer on Trillian, not the archived KT server."
+      verifier: "tm re-review after rotation-window policy lands (T-proto-007)"
+    skills_required: [skill.did.w3c, skill.kt.tras]
+    tools_required: [threat_model]
+    artifacts: [docs/security/tm-identity.md]
+    rank: 5
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: "18 threats (2 Critical, 12 High, 4 Medium)."
+    created_at: "2026-10-16T00:00:00Z"
+    completed_at: "2026-10-16T00:00:00Z"
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-fed-001
+    title: "Resolve federation open questions (firehose framing, relay economics, sync interest)"
+    owner: FedLead
+    pod: 2
+    phase: P0
+    priority_class: P1
+    status: done
+    depends_on: [T-skill-001]
+    spec_ref: docs/adr/ADR-0009-firehose-framing.md
+    adr_ref: [docs/adr/ADR-0009-firehose-framing.md]
+    exit_criteria:
+      - "each open question gets an ADR or a tracked decision"
+    four_point:
+      pro_gap: "relay<->relay peering never defined — T-fed-002 (R6). HTTP Signatures ambiguous — fixed in T-repo-008."
+      raw_material: "atproto event-stream spec + subscribeRepos lexicon (raw JSON), RFC 6455, RFC 9421."
+      method_improvement: "JSON text frames keep wire bytes ~= signed bytes under ADR-0007."
+      verifier: "ActivityPub.rocks conformance + live Mastodon/PeerTube interop tests"
+    skills_required: [skill.activitypub.spec, skill.atproto]
+    tools_required: [search_web, fetch_url]
+    artifacts: [docs/adr/ADR-0009-firehose-framing.md, docs/spec/services/federation.md]
+    rank: 6
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: "R1-R5 resolved; RelayStats needs ProtoLead sign-off (T-proto-005)."
+    created_at: "2026-10-16T00:00:00Z"
+    completed_at: "2026-10-16T00:00:00Z"
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-amp-001
+    title: "Choose amplification policy DSL (Rego vs Cedar vs purpose-built)"
+    owner: AmpEng
+    pod: 4
+    phase: P0
+    priority_class: P1
+    status: done
+    depends_on: [T-skill-001]
+    spec_ref: docs/adr/ADR-0008-policy-dsl.md
+    adr_ref: [docs/adr/ADR-0008-policy-dsl.md]
+    exit_criteria:
+      - "DSL can express all three tiers + obligations + expiry"
+    four_point:
+      pro_gap: "evidence layer has no spec (entities.json fixtures) — amplification.md Q2 updated in T-repo-008."
+      raw_material: "cedar-spec (Lean + DRT), @cedar-policy/cedar-wasm npm, OPA wasm docs."
+      method_improvement: "unscoped cedar-wasm npm is dead; pin the scoped package."
+      verifier: "Cedar-authored policy review + re-run decision fixtures in CI"
+    skills_required: [skill.policy.opa, skill.policy.cedar]
+    tools_required: [run_code, policy_eval]
+    artifacts: [docs/adr/ADR-0008-policy-dsl.md]
+    rank: 7
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: "Cedar via @cedar-policy/cedar-wasm + TS evidence layer."
+    created_at: "2026-10-16T00:00:00Z"
+    completed_at: "2026-10-16T00:00:00Z"
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-recip-001
+    title: "Define right-of-reply eligibility and dispute path"
+    owner: RecipLead
+    pod: 4
+    phase: P0
+    priority_class: P0
+    status: done
+    depends_on: [T-skill-001]
+    spec_ref: docs/spec/services/response.md
+    exit_criteria:
+      - "eligibility rules specified with edge cases"
+      - "abuse-resistant (no claim-spam)"
+    four_point:
+      pro_gap: "name path depends on attestation capability (T-identity-001); gate line added in T-repo-008."
+      raw_material: "LCEN art. 6 IV (Legifrance), Hamburg Press Act §11, EU DSA art. 21 (EUR-Lex), BBC guidelines."
+      method_improvement: "signature = proof of control makes the DID path self-attesting."
+      verifier: "media-law practitioner review + client conformance suite"
+    skills_required: [skill.notes.community]
+    tools_required: [search_web]
+    artifacts: [docs/spec/services/response.md]
+    rank: 8
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: "L0/L1/L2 dispute ladder; ClaimContest object -> T-proto-004."
+    created_at: "2026-10-16T00:00:00Z"
+    completed_at: "2026-10-16T00:00:00Z"
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-mod-001
+    title: "Design sortition juries and the dry-run simulation"
+    owner: JuryEng
+    pod: 5
+    phase: P0
+    priority_class: P1
+    status: review
+    depends_on: [T-skill-001]
+    spec_ref: docs/spec/services/moderation.md
+    exit_criteria:
+      - "simulation shows cross-community weighting works"
+      - "verdict format signed and public"
+    four_point:
+      pro_gap: "pass criteria had a statistics bug and the dry-run was never executed — T-mod-002 repairs both."
+      raw_material: "drand specification, Efraimidis-Spirakis, Walker 1977, rand WeightedIndex docs."
+      method_improvement: "replace 5%-per-user bound with z-score bound; Holm-correct seed aggregation."
+      verifier: "published reproducible simulation artifact + third-party re-run"
+    skills_required: [skill.moderation.sortition]
+    tools_required: [jury_simulate]
+    artifacts: [docs/spec/services/moderation.md]
+    rank: 9
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: "spec v0.2.0 merged; stays in review until T-mod-002 publishes the simulation report."
+    created_at: "2026-10-16T00:00:00Z"
+    completed_at: null
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-video-001
+    title: "Model transcode cost: lazy vs eager, AV1 hardware, CDN/P2P split"
+    owner: VideoLead
+    pod: 3
+    phase: P0
+    priority_class: P1
+    status: done
+    depends_on: [T-skill-001]
+    spec_ref: docs/costs.md
+    exit_criteria:
+      - "cost-per-video-minute model reviewed by SREEng + DataEng"
+    four_point:
+      pro_gap: "API/fill costs and segment-size tradeoff missing — T-video-002."
+      raw_material: "AWS price-list API JSONs, Cloudflare R2 / Backblaze B2 / Bunny pricing pages, ISO 23000-19."
+      method_improvement: "lazy-dominant hybrid with >=50-view promotion threshold."
+      verifier: "real transcode benchmarks + quarterly re-pricing (T-video-002)"
+    skills_required: [skill.ffmpeg.transcode, skill.codec.svt-av1]
+    tools_required: [search_web, cost_estimate]
+    artifacts: [docs/costs.md]
+    rank: 10
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: "egress 85% / storage 13% / transcode 2%."
+    created_at: "2026-10-16T00:00:00Z"
+    completed_at: "2026-10-16T00:00:00Z"
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-repo-005
+    title: "Repair commitlint config, land dependency bumps, SHA-pin actions, add CI gates"
+    owner: Conductor
+    pod: 0
+    phase: P0
+    priority_class: P0
+    status: done
+    depends_on: [T-repo-002]
+    spec_ref: .github/workflows/ci.yml
+    exit_criteria:
+      - "commitlint loads and accepts dependabot + project message styles"
+      - "all actions pinned to full commit SHAs"
+      - "freshness/discoverability/citation gates pass locally"
+    four_point:
+      pro_gap: "commitlint.config.js was invalid JS; scope-enum rejected dependabot scopes."
+      raw_material: "commitlint 21.3.0 rules, markdownlint 0.24.2 behavior, action tag->SHA mapping."
+      method_improvement: "gate scripts stay dependency-free; DCO now matches author email."
+      verifier: "green CI on remote main + OpenSSF Scorecard"
+    skills_required: []
+    tools_required: [git_ops, run_code]
+    artifacts: [commitlint.config.js, .github/workflows/ci.yml, tools/check-*.sh]
+    rank: 11
+    hot: true
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: "three commits landed 2026-12-09; plan-up-to-date job lands with T-repo-006."
+    created_at: "2026-12-09T00:00:00Z"
+    completed_at: "2026-12-09T00:00:00Z"
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  # ── in progress ─────────────────────────────────────────────────────────
+  - id: T-repo-003
+    title: "Apply ruleset targets and branch protection on GitHub (human task)"
+    owner: USER
+    pod: 0
+    phase: P0
+    priority_class: P0
+    status: in_progress
+    depends_on: []
+    spec_ref: docs/ops/repo-setup-checklist.md
+    exit_criteria:
+      - "ruleset shows Active, no 'will not be applied' warning"
+      - "ci jobs marked required after first green run"
+    four_point:
+      pro_gap: "unprotected main is the highest-leverage gap in the repo."
+      raw_material: "GitHub rulesets REST API (docs.github.com/en/rest/repos/rules)."
+      method_improvement: "verify via gh api repos/exploring-yash/Chorus/rules/branches/main"
+      verifier: "the rulesets API itself"
+    skills_required: []
+    tools_required: []
+    artifacts: [docs/ops/repo-setup-checklist.md]
+    rank: 12
+    hot: true
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: "human; checklist section 1 has the exact click path."
+    created_at: "2026-10-16T00:00:00Z"
+    completed_at: null
+    last_updated: "2026-10-16T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-repo-006
+    title: "Build the generated planning system (tasks.yaml + update-plan.mjs + CI gate)"
+    owner: Conductor
+    pod: 0
+    phase: P0
+    priority_class: P0
+    status: done
+    depends_on: [T-repo-005]
+    spec_ref: docs/plan/tasks.yaml
+    exit_criteria:
+      - "node tools/update-plan.mjs --check passes"
+      - "MASTER-PLAN.md and PRIORITY-TODO.md render deterministically"
+      - "plan-up-to-date CI job added"
+    four_point:
+      pro_gap: "kill dual-maintenance: per-agent todos become generated views over tasks.yaml."
+      raw_material: "Ninja/Bazel ready-queue semantics, go-generate freshness checks, GitHub Projects single-source guidance."
+      method_improvement: "dependency-free strict-subset YAML parser; injective key tuple for total order."
+      verifier: "plan-up-to-date CI job (byte-exact) + two independent Node runs"
+    skills_required: []
+    tools_required: [run_code, git_ops]
+    artifacts: [docs/plan/tasks.yaml, tools/update-plan.mjs, docs/plan/MASTER-PLAN.md, docs/plan/PRIORITY-TODO.md]
+    rank: 13
+    hot: true
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: "adopted spec from the 2026-12-09 planning review."
+    created_at: "2026-12-09T00:00:00Z"
+    completed_at: "2026-12-09T00:00:00Z"
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  # ── ready ───────────────────────────────────────────────────────────────
+  - id: T-repo-007
+    title: "Apply the 2026-12-09 registry delta re-vet (bumps, flips, caveats, URLs)"
+    owner: Librarian
+    pod: 0
+    phase: P0
+    priority_class: P0
+    status: ready
+    depends_on: [T-skill-001]
+    spec_ref: skills/registry.yaml
+    exit_criteria:
+      - "all re-vet findings applied with citations dated 2026-12-09"
+      - "WebTorrent flipped verified -> re-vet with mitigation notes"
+      - "registry schema validation job added"
+    four_point:
+      pro_gap: "an unfixed CVE (CVE-2026-124582) invalidated a USER-approved verdict — flips are mandatory, not cosmetic."
+      raw_material: "NVD/OSV/GHSA records, npm dist-tags, crates.io API, ffmpeg security page, PeerTube CHANGELOG."
+      method_improvement: "add review_by/renewal fields so staleness is visible in the file itself."
+      verifier: "registry-schema CI job + OSV staleness check"
+    skills_required: []
+    tools_required: [fetch_url, license_audit]
+    artifacts: [skills/registry.yaml, schema/registry.schema.json]
+    rank: 14
+    hot: true
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: "8 critical follow-ups from the delta report; USER pre-approved all."
+    created_at: "2026-12-09T00:00:00Z"
+    completed_at: null
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-repo-008
+    title: "Docs-freshness sweep: close drift pairs, accept ADRs with findings folded"
+    owner: Conductor
+    pod: 0
+    phase: P0
+    priority_class: P1
+    status: blocked
+    depends_on: [T-repo-006]
+    spec_ref: docs/INDEX.md
+    exit_criteria:
+      - "docs-freshness gate passes (no placeholder dates, no stale updated_at)"
+      - "ADR-0007/0008/0009 accepted with findings folded"
+      - "protocol.md/amplification.md/federation.md/response.md drift items resolved"
+    four_point:
+      pro_gap: "decisions in ADRs never propagated to the specs they decided; dates are placeholders."
+      raw_material: "the ADRs themselves + the 2026-12-09 four-point review §I list."
+      method_improvement: "one sweep PR + the new docs-freshness gate keeps it green thereafter."
+      verifier: "docs-freshness/discoverability/citation gates + Verifier review"
+    skills_required: []
+    tools_required: [write_file, git_ops]
+    artifacts: [docs/adr/ADR-0007..0009, docs/spec/*, docs/INDEX.md, CONTRIBUTING.md]
+    rank: 15
+    hot: false
+    block_reason: "waiting on T-repo-006 (planning system lands first)"
+    blocked_by_task: T-repo-006
+    escalation: null
+    notes: "includes type-in-envelope change (T-proto-006) and RFC 9421/peering notes."
+    created_at: "2026-12-09T00:00:00Z"
+    completed_at: null
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-repo-009
+    title: "Commit the four-point review and primary-source bibliography as docs"
+    owner: Conductor
+    pod: 0
+    phase: P0
+    priority_class: P1
+    status: ready
+    depends_on: []
+    spec_ref: reviews/README.md
+    exit_criteria:
+      - "review, bibliography, and re-vet reports committed under reviews/"
+      - "linked from docs/INDEX.md"
+    four_point:
+      pro_gap: "review knowledge lives only in conversation; it must become repo artifacts."
+      raw_material: "the four agent reports (2026-12-09)."
+      method_improvement: "class: review docs carry frontmatter + citations so gates apply."
+      verifier: "citation-shape + discoverability gates"
+    skills_required: []
+    tools_required: [write_file, git_ops]
+    artifacts: [reviews/FOUR-POINT-REVIEW-2026-12-09.md, reviews/RAW-MATERIALS.md, reviews/REGISTRY-REVET-2026-12-09.md]
+    rank: 16
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: "the four-point framework becomes a standing per-task routine via the prompt amendment."
+    created_at: "2026-12-09T00:00:00Z"
+    completed_at: null
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-proto-002
+    title: "Author the first protocol test vector (video manifest)"
+    owner: ProtoLead
+    pod: 1
+    phase: P0
+    priority_class: P1
+    status: ready
+    depends_on: [T-proto-001]
+    spec_ref: docs/spec/protocol.md
+    exit_criteria:
+      - "vector verifies in >=2 independent implementations"
+      - "negative cases fail as expected"
+    four_point:
+      pro_gap: "vectors must encode the type-in-envelope change first (T-proto-006), or they freeze the wrong format forever."
+      raw_material: "RFC 8785 test vectors + erdtman/canonicalize test suite, RFC 8032 vectors."
+      method_improvement: "CI job runs vectors through canonicalize + @noble/ed25519 and asserts pinned id/signature."
+      verifier: ">=2 independent implementations (canonicalize + a second language later)"
+    skills_required: [skill.crypto.ed25519]
+    tools_required: [run_code, sign_artifact]
+    artifacts: [protocol/test-vectors/video-manifest-0001/]
+    rank: 17
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: "depends on T-proto-006 landing first (envelope change)."
+    created_at: "2026-10-16T00:00:00Z"
+    completed_at: null
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-proto-004
+    title: "Add ClaimContest and responseEligibility objects to protocol.md §3"
+    owner: ProtoLead
+    pod: 1
+    phase: P0
+    priority_class: P1
+    status: ready
+    depends_on: [T-recip-001]
+    spec_ref: docs/spec/protocol.md
+    exit_criteria:
+      - "object schemas specified with verification rules"
+      - "consistent with ADR-0007 JCS canonicalization"
+    four_point:
+      pro_gap: "without these objects the response spec's dispute ladder cannot execute."
+      raw_material: "protocol.md §3 + response.md §5.2."
+      method_improvement: "define both objects in one edit; each gets invariants + test-vector notes."
+      verifier: "Verifier + RecipLead cross-check"
+    skills_required: [skill.did.w3c]
+    tools_required: [write_file]
+    artifacts: [docs/spec/protocol.md]
+    rank: 18
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: "cross-spec action surfaced by T-recip-001."
+    created_at: "2026-10-16T00:00:00Z"
+    completed_at: null
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-proto-005
+    title: "Register RelayStats as a protocol.md §3 object type"
+    owner: ProtoLead
+    pod: 1
+    phase: P0
+    priority_class: P2
+    status: ready
+    depends_on: [T-fed-001]
+    spec_ref: docs/spec/protocol.md
+    exit_criteria:
+      - "RelayStats schema signed off by FedLead"
+    four_point:
+      pro_gap: "R2 dominance metrics literally cannot exist without this object."
+      raw_material: "federation.md R2 (S/P/HHI definitions)."
+      method_improvement: "define attestation shape + first-emission attribution rules."
+      verifier: "FedLead sign-off"
+    skills_required: [skill.did.w3c]
+    tools_required: [write_file]
+    artifacts: [docs/spec/protocol.md]
+    rank: 19
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: ""
+    created_at: "2026-10-16T00:00:00Z"
+    completed_at: null
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-proto-006
+    title: "Sign `type` in the SignedObject envelope (ADR-0007 open item 1)"
+    owner: ProtoLead
+    pod: 1
+    phase: P0
+    priority_class: P0
+    status: ready
+    depends_on: [T-proto-001]
+    spec_ref: docs/spec/protocol.md
+    adr_ref: [docs/adr/ADR-0007-canonicalization.md]
+    exit_criteria:
+      - "protocol.md §2 signs JCS({type, author, prev, timestamp, content})"
+      - "ADR-0007 open item 1 closed"
+    four_point:
+      pro_gap: "type-swap replay (a Response signature replayable as a Follow) is the exact forgery class tm-identity T-17 warns about."
+      raw_material: "protocol.md §2, ADR-0007 open items, did:plc strict-encoding precedent."
+      method_improvement: "one-field change before any test vectors freeze the format."
+      verifier: "Verifier + SecEng (T-17 closure review)"
+    skills_required: [skill.crypto.ed25519]
+    tools_required: [write_file]
+    artifacts: [docs/spec/protocol.md, docs/adr/ADR-0007-canonicalization.md]
+    rank: 20
+    hot: true
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: ""
+    created_at: "2026-12-09T00:00:00Z"
+    completed_at: null
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-proto-007
+    title: "Adopt the rotation-replay window policy (72h unconfirmed-key delay)"
+    owner: ProtoLead
+    pod: 1
+    phase: P0
+    priority_class: P0
+    status: ready
+    depends_on: [T-proto-003]
+    spec_ref: docs/spec/services/identity.md
+    exit_criteria:
+      - "identity.md Q1 + protocol.md §6.3 resolved as one policy"
+      - "tm-identity open item 2 closed"
+    four_point:
+      pro_gap: "T-01/T-02/T-04 mitigations are tagged 'P1 spec freeze' but have no decision behind them."
+      raw_material: "did:plc 72h rewrite-window spec quote, tm-identity T-02."
+      method_improvement: "one policy in one doc; both specs reference it."
+      verifier: "SecEng re-review + rotation-window test vectors later"
+    skills_required: [skill.did.w3c]
+    tools_required: [write_file]
+    artifacts: [docs/spec/services/identity.md, docs/spec/protocol.md]
+    rank: 21
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: "proposal: 72h unconfirmed-key delay + one-window grace."
+    created_at: "2026-12-09T00:00:00Z"
+    completed_at: null
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-mod-002
+    title: "Fix sortition dry-run criteria and execute the simulation"
+    owner: JuryEng
+    pod: 5
+    phase: P0
+    priority_class: P1
+    status: ready
+    depends_on: []
+    spec_ref: docs/spec/services/moderation.md
+    exit_criteria:
+      - "criteria fixed: Holm-corrected seed aggregation, z-score bound"
+      - "110k draws executed with published report in reports/"
+      - "T-mod-001 flips done with the artifact"
+    four_point:
+      pro_gap: "the old criteria fail a correct sampler ~40% of the time and the 5%-per-user bound is unsatisfiable at N=1000."
+      raw_material: "moderation.md dry-run section, Walker 1977, rand WeightedIndex."
+      method_improvement: "dependency-free Node simulation with fixed seed; report is reproducible."
+      verifier: "published seeded artifact a third party can re-run"
+    skills_required: [skill.moderation.sortition]
+    tools_required: [run_code]
+    artifacts: [reports/T-mod-001-simulation.md]
+    rank: 22
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: "honesty repair from the 2026-12-09 review."
+    created_at: "2026-12-09T00:00:00Z"
+    completed_at: null
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-skill-002
+    title: "Register missing P1 skills (ws, libsodium, Rust-JCS candidate, HTTP-signatures lib, did:plc resolver)"
+    owner: Librarian
+    pod: 0
+    phase: P0
+    priority_class: P1
+    status: blocked
+    depends_on: [T-repo-007]
+    spec_ref: skills/registry.yaml
+    exit_criteria:
+      - "each new skill vetted (license, maturity, CVEs) with citations"
+    four_point:
+      pro_gap: "ADR-0009 and T-18 depend on unregistered libraries — the registry's own rule is violated on day one of P1."
+      raw_material: "npm/crates registries, RFC 9421 implementations, libsodium bindings."
+      method_improvement: "one Librarian + Verifier pass; schema job enforces shape."
+      verifier: "registry-schema CI + Verifier co-sign"
+    skills_required: []
+    tools_required: [search_web, fetch_url, license_audit]
+    artifacts: [skills/registry.yaml]
+    rank: 23
+    hot: false
+    block_reason: "waiting on T-repo-007 (registry re-vet applies first)"
+    blocked_by_task: T-repo-007
+    escalation: null
+    notes: ""
+    created_at: "2026-12-09T00:00:00Z"
+    completed_at: null
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  # ── blocked ─────────────────────────────────────────────────────────────
+  - id: T-repo-004
+    title: "Create labels and post good-first-issues"
+    owner: USER
+    pod: 0
+    phase: P0
+    priority_class: P1
+    status: blocked
+    depends_on: [T-repo-003]
+    spec_ref: docs/ops/repo-setup-checklist.md
+    exit_criteria:
+      - "labels exist"
+      - "5 issues posted with good first issue label"
+    four_point:
+      pro_gap: "remote still has only default labels; the contribution funnel is not open."
+      raw_material: "tools/gh-labels.sh + docs/issues/ drafts."
+      method_improvement: "gh is authed on the push machine — script can be run there."
+      verifier: "GitHub labels/issues API"
+    skills_required: []
+    tools_required: [git_ops]
+    artifacts: [tools/gh-labels.sh, docs/issues/]
+    rank: 24
+    hot: false
+    block_reason: "awaiting GitHub ruleset task (human)"
+    blocked_by_task: T-repo-003
+    escalation: null
+    notes: "dependabot PRs #11/#13/#14/#15 close in T-repo-005."
+    created_at: "2026-10-16T00:00:00Z"
+    completed_at: null
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  # ── backlog ─────────────────────────────────────────────────────────────
+  - id: T-legal-001
+    title: "Trademark check for 'Chorus' and jurisdiction matrix draft"
+    owner: LegalEng
+    pod: 7
+    phase: P0
+    priority_class: P1
+    status: backlog
+    depends_on: []
+    spec_ref: docs/adr/ADR-0005-project-naming-chorus.md
+    exit_criteria:
+      - "trademark outcome recorded in ADR-0005"
+    four_point:
+      pro_gap: "trademark risk is real pre-launch; a clearance search now is cheaper than a rename later."
+      raw_material: "USPTO/WIPO databases."
+      method_improvement: "record outcome as an ADR-0005 update."
+      verifier: "a trademark attorney (not an agent)"
+    skills_required: []
+    tools_required: [search_web, fetch_url]
+    artifacts: [docs/adr/ADR-0005-project-naming-chorus.md]
+    rank: 25
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: "human-corroborated."
+    created_at: "2026-10-16T00:00:00Z"
+    completed_at: null
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-client-001
+    title: "Spec the identity wallet UX for non-technical users"
+    owner: UXRes
+    pod: 6
+    phase: P0
+    priority_class: P1
+    status: backlog
+    depends_on: []
+    spec_ref: docs/spec/services/client.md
+    exit_criteria:
+      - "wallet flow tested with 5 non-technical users"
+    four_point:
+      pro_gap: "tm-identity T-16: weak recovery UX drives users to custodial backups — the UX is a security requirement."
+      raw_material: "client.md open questions, T-16 mitigations."
+      method_improvement: "recovery rehearsal in first-run flow."
+      verifier: "5-user test report"
+    skills_required: []
+    tools_required: [search_web]
+    artifacts: [docs/spec/services/client.md]
+    rank: 26
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: ""
+    created_at: "2026-10-16T00:00:00Z"
+    completed_at: null
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-skill-003
+    title: "PeerTube post-disclosure re-vet (after 2026-12-15)"
+    owner: Librarian
+    pod: 0
+    phase: P0
+    priority_class: P2
+    status: backlog
+    depends_on: [T-repo-007]
+    spec_ref: skills/registry.yaml
+    exit_criteria:
+      - "v9.0.0 disclosed fixes reviewed and pin/caveats updated"
+    four_point:
+      pro_gap: "PeerTube v9.0.0 ships undisclosed security fixes until 2026-12-15 — re-vetting before then is incomplete by definition."
+      raw_material: "PeerTube CHANGELOG + advisories after disclosure."
+      method_improvement: "schedule via the planning queue; T-repo-007 sets the pre-disclosure caveat."
+      verifier: "registry-schema + OSV checks"
+    skills_required: []
+    tools_required: [search_web, fetch_url]
+    artifacts: [skills/registry.yaml]
+    rank: 27
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: "date-gated: start on or after 2026-12-15."
+    created_at: "2026-12-09T00:00:00Z"
+    completed_at: null
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-identity-001
+    title: "Spec the name-path identity attestation capability (identity.md)"
+    owner: IdentityEng
+    pod: 1
+    phase: P1
+    priority_class: P1
+    status: backlog
+    depends_on: [T-recip-001]
+    spec_ref: docs/spec/services/identity.md
+    exit_criteria:
+      - "attestation flow specified incl. Option A interim (WebFinger/instance verification)"
+    four_point:
+      pro_gap: "the real-world people press laws protect have no working eligibility path until this exists."
+      raw_material: "RFC 7033 WebFinger, did:plc alsoKnownAs cross-validation."
+      method_improvement: "bidirectional binding as in tm-identity T-14 mitigations."
+      verifier: "LegalEng + Verifier review"
+    skills_required: [skill.did.plc]
+    tools_required: [search_web, write_file]
+    artifacts: [docs/spec/services/identity.md]
+    rank: 28
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: ""
+    created_at: "2026-10-16T00:00:00Z"
+    completed_at: null
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-identity-002
+    title: "Spec the delegation schema (T-12 scope escape mitigation)"
+    owner: IdentityEng
+    pod: 1
+    phase: P1
+    priority_class: P0
+    status: backlog
+    depends_on: [T-proto-006]
+    spec_ref: docs/security/tm-identity.md
+    exit_criteria:
+      - "delegation field added to protocol.md §2 with scope/expiry/revocation semantics"
+    four_point:
+      pro_gap: "the security architect's own T-12 mitigation was unscheduled — scope escape is High/Critical."
+      raw_material: "tm-identity T-12/T-13, protocol.md §2."
+      method_improvement: "verifiers enforce scope at verification time, not fetch time."
+      verifier: "SecEng sign-off"
+    skills_required: [skill.did.plc]
+    tools_required: [write_file]
+    artifacts: [docs/spec/protocol.md]
+    rank: 29
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: ""
+    created_at: "2026-12-09T00:00:00Z"
+    completed_at: null
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-identity-003
+    title: "Spec the did:plc -> did:chorus migration binding (T-15)"
+    owner: IdentityEng
+    pod: 1
+    phase: P4
+    priority_class: P1
+    status: backlog
+    depends_on: []
+    spec_ref: docs/security/tm-identity.md
+    exit_criteria:
+      - "two-way cross-space binding + freeze/tombstone procedure specified"
+    four_point:
+      pro_gap: "dual-space window is a downgrade-attack surface; binding must be spec'd before P4 code."
+      raw_material: "tm-identity T-15, did:plc 72h window."
+      method_improvement: "freeze then tombstone; keys never cross spaces."
+      verifier: "SecEng + FedLead review"
+    skills_required: [skill.did.w3c]
+    tools_required: [write_file]
+    artifacts: [docs/spec/services/identity.md]
+    rank: 30
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: ""
+    created_at: "2026-12-09T00:00:00Z"
+    completed_at: null
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-sec-001
+    title: "Schedule the @noble/ed25519 v3 independent audit + differential-test CI"
+    owner: SecEng
+    pod: 7
+    phase: P1
+    priority_class: P0
+    status: backlog
+    depends_on: []
+    spec_ref: docs/security/tm-identity.md
+    exit_criteria:
+      - "audit scheduled or funded decision recorded"
+      - "differential tests vs RFC 8032 vectors in CI"
+    four_point:
+      pro_gap: "the one crypto primitive every signature depends on is unaudited (v3 rewrite) — T-18 High/Critical."
+      raw_material: "RFC 8032 test vectors, libsodium, @noble/ed25519 README caveat."
+      method_improvement: "CI differential test before the audit lands."
+      verifier: "published audit report + CI results"
+    skills_required: [skill.crypto.ed25519]
+    tools_required: [crypto_review, run_code]
+    artifacts: [docs/security/tm-identity.md]
+    rank: 31
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: ""
+    created_at: "2026-12-09T00:00:00Z"
+    completed_at: null
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-fed-002
+    title: "Define relay<->relay peering (R6) or document the single-relay assumption"
+    owner: FedLead
+    pod: 2
+    phase: P4
+    priority_class: P1
+    status: backlog
+    depends_on: [T-fed-001]
+    spec_ref: docs/spec/services/federation.md
+    exit_criteria:
+      - "peering semantics specified, or deferral recorded with the assumption explicit"
+    four_point:
+      pro_gap: "plurality claim is meaningless without cross-relay propagation semantics."
+      raw_material: "atproto relay design, federation.md R2."
+      method_improvement: "defer with explicit assumption + dominance metrics still fire."
+      verifier: "Fediverse-adjacent reviewer"
+    skills_required: [skill.atproto]
+    tools_required: [write_file]
+    artifacts: [docs/spec/services/federation.md]
+    rank: 32
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: ""
+    created_at: "2026-12-09T00:00:00Z"
+    completed_at: null
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor
+
+  - id: T-video-002
+    title: "Add API/fill costs, segment-size tradeoff, and quarterly re-pricing to costs.md"
+    owner: VideoLead
+    pod: 3
+    phase: P2
+    priority_class: P1
+    status: backlog
+    depends_on: [T-video-001]
+    spec_ref: docs/costs.md
+    exit_criteria:
+      - "S3 request-fee and origin-fill lines added"
+      - "re-pricing cadence recorded as a recurring task"
+    four_point:
+      pro_gap: "~900 segment objects per video make request fees a real per-view line the model misses."
+      raw_material: "AWS price-list request rows, B2 no-request-fee note, CMAF segmenting."
+      method_improvement: "document the 2s-segment choice against the fee axis."
+      verifier: "SREEng + DataEng review"
+    skills_required: [skill.ffmpeg.transcode]
+    tools_required: [cost_estimate]
+    artifacts: [docs/costs.md]
+    rank: 33
+    hot: false
+    block_reason: null
+    blocked_by_task: null
+    escalation: null
+    notes: ""
+    created_at: "2026-12-09T00:00:00Z"
+    completed_at: null
+    last_updated: "2026-12-09T00:00:00Z"
+    created_by: Conductor

@@ -9,7 +9,8 @@
     "MD034": false,
     "MD036": false,
     "MD041": false,
-    "MD046": false
+    "MD046": false,
+    "MD060": false
   },
   "globs": ["**/*.md", "!node_modules/**", "!.github/**"]
 }

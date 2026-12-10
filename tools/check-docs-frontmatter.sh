@@ -53,14 +53,14 @@ for f in "${files[@]}"; do
   done
 
   # status vocabulary
-  st="$(grep -E '^status:' <<<"$block" | head -1 | awk '{print $2}')"
+  st="$(grep -E '^status:' <<<"$block" | head -1 | awk '{print $2}' || true)"
   if [ -n "$st" ] && ! grep -qE "^(${STATUS_VOCAB})$" <<<"$st"; then
     echo "FAIL $f: status '$st' outside {${STATUS_VOCAB//|/, }}"
     status=1
   fi
 
   # id uniqueness
-  id="$(grep -E '^id:' <<<"$block" | head -1 | awk '{print $2}')"
+  id="$(grep -E '^id:' <<<"$block" | head -1 | awk '{print $2}' || true)"
   if [ -n "$id" ]; then
     for seen in "${seen_ids[@]:-}"; do
       if [ "$seen" = "$id" ]; then
@@ -73,8 +73,8 @@ for f in "${files[@]}"; do
   fi
 
   # date sanity: updated_at >= created_at (ISO-8601 lexicographic works for UTC Z)
-  c="$(grep -E '^created_at:' <<<"$block" | head -1 | awk '{print $2}')"
-  u="$(grep -E '^updated_at:' <<<"$block" | head -1 | awk '{print $2}')"
+  c="$(grep -E '^created_at:' <<<"$block" | head -1 | awk '{print $2}' || true)"
+  u="$(grep -E '^updated_at:' <<<"$block" | head -1 | awk '{print $2}' || true)"
   if [ -n "$c" ] && [ -n "$u" ] && [[ "$u" < "$c" ]]; then
     echo "FAIL $f: updated_at ($u) precedes created_at ($c)"
     status=1

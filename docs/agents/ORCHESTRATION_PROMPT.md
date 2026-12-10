@@ -241,7 +241,9 @@ Every agent runs the same core loop plus role-specific routines.
 
 **Core loop (all agents):**
 
-1. **Pull** — read todo ledger, pick next task in `ready` state.
+1. **Pull** — read `docs/plan/PRIORITY-TODO.md` (generated from
+   `docs/plan/tasks.yaml`); pick your top **pullable** row from your
+   per-agent section. Never pull a blocked row.
 2. **Clarify** — if the task is ambiguous, escalate (Section 10).
 3. **Plan** — emit a 3-line plan with tools to use.
 4. **Execute** — do the work.
@@ -319,8 +321,14 @@ Skills = reusable capability modules. Each skill has: `id`, `name`,
 
 ## SECTION 7 — TODO LEDGER & TASK MANAGEMENT (ALL AGENTS)
 
-Every agent maintains a personal todo list. Conductor maintains the master
-ledger. All tasks use this schema:
+> **2026-12-09: the ledger is now generated.** The single source of truth is
+> `docs/plan/tasks.yaml`; `tools/update-plan.mjs` renders the master plan,
+> priority todo, and per-agent todos deterministically. The schema below
+> remains valid as the *shape* of each task entry (the live vocabulary and
+> the `four_point` fields are documented in `docs/plan/tasks.yaml` itself).
+
+Every agent maintains a personal todo list (generated). Conductor maintains
+the master ledger (generated). All tasks use this schema:
 
 ```yaml
 - id: T-<pod>-<seq>
@@ -426,6 +434,28 @@ Verifier outputs: `PASS`, `PASS_WITH_FINDINGS`, `FAIL`. Only `PASS` moves to
 
 ---
 
+## SECTION 9B — FOUR-POINT EXECUTION FRAMEWORK (MANDATORY PER TASK)
+
+Every task executes under a four-lens professional review, recorded in the
+task's `four_point` field in `docs/plan/tasks.yaml` and summarized in its
+handoff note:
+
+1. **pro_gap** — what a top professional in the task's subfield would do
+   that the plan does not ask for. Name it; adopt or explicitly defer it.
+2. **raw_material** — the rawest applicable sources (primary specs, data,
+   legal texts) instead of digests; add them to the doc's citations.
+3. **method_improvement** — the specific improvement to the existing
+   methods/tools (files, scripts, gates) the naive execution would miss.
+4. **verifier** — what, other than the working agent and the user, would
+   show the result right (external suite, third-party reviewer, CI badge,
+   published artifact).
+
+A ready task with incomplete `four_point` is not pullable when
+`settings.require_four_point` is true; until then warning W4 flags it.
+Verifier checks all four against the task's exit criteria.
+
+---
+
 ## SECTION 10 — ESCALATION / USER QUESTION PROTOCOL
 
 Agents must escalate to the user (via `query_user` in the DeepSeek terminal)
@@ -485,9 +515,8 @@ When this prompt is loaded, Conductor executes:
 4. **Librarian sweep** — run the Section 6 searches; the registry is seeded
    in `skills/registry.yaml` (all entries `unverified`). Vet and flip entries
    to `verified`/`rejected` within 48 hours of agent time.
-5. **Seed todo ledger** — the P0 ledger is seeded in
-   `docs/agents/P0-TODO-LEDGER.md`; refine it, assign owners, and mark tasks
-   `ready`.
+5. **Seed todo ledger** — edit only `docs/plan/tasks.yaml`, then run
+   `node tools/update-plan.mjs`; the queue is derived, never hand-edited.
 6. **Grant tools** — per Section 8.
 7. **First standup** — Conductor reports: agents online, skills found, tasks
    ready, top 5 escalations.
@@ -783,6 +812,7 @@ instance-operator mailing list.
 | License scan | license-checker | Incompatible license |
 | Docs freshness | custom | Doc referenced by changed code not updated |
 | Docs signing | `sign_artifact verify` | Unsigned doc |
+| Plan freshness | `node tools/update-plan.mjs --check` | Stale rendered plan docs or invalid task graph |
 | Citation check | custom | Claim without citation in ADR/spec |
 | Cost check | custom | Cost delta > threshold without approval |
 | Adversarial review | Verifier agent | Missing or `FAIL` |

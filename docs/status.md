@@ -25,13 +25,25 @@ wired to the CI pipeline in P1.
 
 ## Phase
 
-| Phase | Status |
+<!-- BEGIN plan-generated -->
+
+| Phase | done/total | active | blocked | queue head |
+| --- | --- | --- | --- | --- |
+| P0 | 11/27 | 2 | 3 | T-repo-007, T-proto-006, T-proto-007 |
+| P1 | 0/3 | 0 | 0 | — |
+| P2 | 0/1 | 0 | 0 | — |
+| P4 | 0/2 | 0 | 0 | — |
+
+| Metric | Value |
 | --- | --- |
-| P0 — foundation | **in progress** — scaffold ✅ · skill sweep ✅ (USER-approved) · spec wave 1 ✅ (7 tasks, 2026-10-16) · remaining: lazy-consensus windows on ADR-0007/0008/0009, T-proto-002 test vectors, T-client-001, T-legal-001, human GitHub tasks |
-| P1 — Option A core | not started |
-| P2 — amplification + moderation | not started |
-| P3 — Option B identity | not started |
-| P4 — Option B federation | not started |
+| total tasks | 33 |
+| done | 11 |
+| blocked | 3 |
+| escalation rate | 0% |
+| tasks missing four_point.pro_gap | 0 |
+| queue length | 9 |
+
+<!-- END plan-generated -->
 
 ## Repository health
 

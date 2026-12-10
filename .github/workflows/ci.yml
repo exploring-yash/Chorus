@@ -107,6 +107,17 @@ jobs:
       - name: Check citations
         run: bash tools/check-citations.sh
 
+  plan-up-to-date:
+    name: plan docs up to date
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+      - name: Verify rendered plan docs match tasks.yaml
+        run: node tools/update-plan.mjs --check
+
   links:
     name: link check
     runs-on: ubuntu-latest

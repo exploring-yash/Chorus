@@ -24,6 +24,13 @@ reachable from here (discoverability rule, per docs/agents/README.md).
 
 - [adr/](adr/README.md) — Architecture Decision Records (ADR-0001 … ADR-0006)
 
+## Planning
+
+- [plan/MASTER-PLAN.md](plan/MASTER-PLAN.md) — generated master plan (phase gates, decision ledger, task register, graph, burndown)
+- [plan/PRIORITY-TODO.md](plan/PRIORITY-TODO.md) — generated priority pull queue (NEXT-n, per-agent pull lists, blocked, review)
+- [plan/tasks.yaml](plan/tasks.yaml) — single source of truth; edit only this, then run `node tools/update-plan.mjs`
+- [agents/P0-TODO-LEDGER.md](agents/P0-TODO-LEDGER.md) — historical seed ledger (2026-10-16), superseded by `docs/plan/tasks.yaml`
+
 ## Operations
 
 - [agents/](agents/README.md) — agent-orchestration build system
