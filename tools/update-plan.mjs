@@ -16,9 +16,20 @@
 import { readFileSync, writeFileSync, mkdirSync, renameSync, existsSync } from 'node:fs';
 import { dirname, resolve, join } from 'node:path';
 import { createHash } from 'node:crypto';
+import { pathToFileURL } from 'node:url';
 
 const VERSION = '1.0.0';
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 
+let INPUT = 'docs/plan/tasks.yaml';
+let CHECK = false;
+let STRICT = false;
+let DRY = false;
+let CHECK_SKILLS = false;
+let wipOverride = null;
+let nextNOverride = null;
+
+if (isMain) {
 // ───────────────────────────── CLI ─────────────────────────────
 const args = process.argv.slice(2);
 function has(a) { return args.includes(a); }
@@ -30,16 +41,17 @@ if (has('--help')) {
   console.log('usage: node tools/update-plan.mjs [--check] [--strict] [--dry-run] [--check-skills] [--input P] [--wip N] [--next-n N]');
   process.exit(0);
 }
-const INPUT = opt('--input', 'docs/plan/tasks.yaml');
-const CHECK = has('--check');
-const STRICT = has('--strict');
-const DRY = has('--dry-run');
-const CHECK_SKILLS = has('--check-skills');
-const wipOverride = has('--wip') ? parseInt(opt('--wip', ''), 10) : null;
-const nextNOverride = has('--next-n') ? parseInt(opt('--next-n', ''), 10) : null;
+INPUT = opt('--input', 'docs/plan/tasks.yaml');
+CHECK = has('--check');
+STRICT = has('--strict');
+DRY = has('--dry-run');
+CHECK_SKILLS = has('--check-skills');
+wipOverride = has('--wip') ? parseInt(opt('--wip', ''), 10) : null;
+nextNOverride = has('--next-n') ? parseInt(opt('--next-n', ''), 10) : null;
 if (CHECK && (wipOverride !== null || nextNOverride !== null)) {
   console.error('--wip/--next-n overrides cannot be combined with --check');
   process.exit(3);
+}
 }
 
 // ─────────────────────── strict-subset YAML parser ───────────────────────
@@ -753,6 +765,7 @@ function renderStatusRegion(d) {
 }
 
 // ─────────────────────────── main ───────────────────────────
+if (isMain) {
 let inputText;
 try {
   inputText = readFileSync(INPUT, 'utf8');
@@ -870,3 +883,6 @@ for (const [path, text] of outputs) {
 console.log(`updated ${outputs.size} file(s)`);
 if (stale.length) console.log(`changed: ${stale.join(', ')}`);
 else console.log('(no changes)');
+}
+
+export { parseYamlSubset };

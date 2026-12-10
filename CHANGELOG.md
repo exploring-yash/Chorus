@@ -26,6 +26,10 @@ protocol and services, and calendar versioning (`YYYY.MM`) for clients.
 
 - `skills/registry.yaml` vetted: 17 verified, 3 reference-only (PeerTube AGPL, MinIO AGPL + archived, PhotoDNA proprietary), 0 rejected, with citations and consumption rules (FFmpeg separate-process, @noble/ed25519 ≥3.2.0, React ≥19.3.1, WebTorrent ≥3.0.x, OTel JS SDK ≥2.8.0, sortition pinned to rand WeightedIndex).
 
+### Changed (P0 — delta re-vet, 2026-12-09)
+
+- `skills/registry.yaml` re-vetted after 53 days: version bumps (FFmpeg 9.1, SVT-AV1 4.3.0, OPA 1.23.2, Cedar 4.15.0, rand 0.10.5, OTel JS 2.12.1, @noble/ed25519 3.3.0, Trillian 1.8.1); **WebTorrent flipped verified → re-vet** (CVE-2026-124582, public exploit, unfixed); MinIO/PeerTube caveats strengthened; source-URL fixes (react/react, meta/ThreatExchange, w3.org/TR/did/); quarterly `review_by` dates added; `tools/check-registry.mjs` schema gate.
+
 ### Added (P0 — spec wave 1, 2026-10-16)
 
 - ADR-0007 (proposed): SignedObject canonicalization = JCS (RFC 8785); Node floor 20 → 22.
