@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: DavidAnson/markdownlint-cli2-action@47a766b5b83af528b62b32efaeff415de6b7c687 # v25
+      - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25
         with:
           config: .markdownlint-cli2.jsonc
           globs: '**/*.md'
